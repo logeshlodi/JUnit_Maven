@@ -4,6 +4,7 @@
 ![Java 25](https://img.shields.io/badge/Java-25-007396)
 ![JUnit 6.1](https://img.shields.io/badge/JUnit-6.1-25A162)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A learning repository for **JUnit** (JUnit Jupiter, the JUnit 6 programming model) built with **Maven**.
 It walks through **19 numbered topics**, from Arrange-Act-Assert to extensions, parallel runs, Mockito,
@@ -184,3 +185,7 @@ file-by-file changes, dependencies, compatibility, risks and future work. [CHANG
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+Released under the [MIT License](LICENSE).

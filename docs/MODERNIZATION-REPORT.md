@@ -67,6 +67,7 @@ here; CI validates the same images through a standalone container.
 | `.github/workflows/ci.yml` | CI | there was none | verify (2 OSes), browser matrix, Grid job | Every change is tested | none |
 | `.github/dependabot.yml` | Updates | there was none | Maven (grouped) and Actions | Stay current | Weekly PRs |
 | `.gitattributes`, `.editorconfig` | Line endings and style | none | added | Same files on Windows and Linux | none |
+| `LICENSE` | Licence | there was none | MIT | The owner's choice, as in his other learning repositories | none |
 | `README.md`, `docs/*`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `.github/*` templates, `CODEOWNERS`, `.vscode/extensions.json` | Documentation and community | there was none | added | Learning, interviews, contributions | none |
 
 Commit history was checked: no secrets were ever committed (the old test read its key from environment variables).
@@ -126,6 +127,6 @@ Commit history was checked: no secrets were ever committed (the old test read it
 
 ## Future improvements
 
-- **High:** add a licence (not added without the owner's choice); pin Docker image versions.
+- **High:** pin Docker image versions.
 - **Medium:** REST Assured + WireMock topic; Allure report published to GitHub Pages; PIT mutation testing.
 - **Nice to have:** Testcontainers example; a Gradle build of the same project for comparison; Cucumber on the JUnit Platform.

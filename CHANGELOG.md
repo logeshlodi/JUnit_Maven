@@ -23,3 +23,4 @@
 ### Documentation (pull request 4)
 - README, learning roadmap, interview preparation, enterprise notes, setup and troubleshooting guide,
   modernization and validation report, contributing guide, security policy, issue and pull request templates.
+- MIT licence (`LICENSE`).
