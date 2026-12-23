@@ -1,0 +1,191 @@
+# JUnit with Maven: from the first test to an enterprise setup
+
+[![CI](https://github.com/logeshlodi/JUnit_Maven/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/JUnit_Maven/actions/workflows/ci.yml)
+![Java 25](https://img.shields.io/badge/Java-25-007396)
+![JUnit 6.1](https://img.shields.io/badge/JUnit-6.1-25A162)
+![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A learning repository for **JUnit** (JUnit Jupiter, the JUnit 6 programming model) built with **Maven**.
+It walks through **19 numbered topics**, from Arrange-Act-Assert to extensions, parallel runs, Mockito,
+Selenium page objects and a Selenium Grid, and ends with how to move a JUnit 4 suite to Jupiter.
+Every example is a test that runs, so `./mvnw verify` proves the whole guide still works.
+
+## Learning objectives
+
+- Write clear, independent tests with the Jupiter API and AssertJ.
+- Control what runs: lifecycle methods, conditions, assumptions, tags, suites and order.
+- Drive many inputs through one test with parameterized and dynamic tests.
+- Extend JUnit with your own extensions instead of base classes.
+- Run tests in parallel safely, and isolate dependencies with Mockito.
+- Build maintainable browser tests: page objects, explicit waits, screenshots on failure, any browser, local or on a Grid.
+- Migrate JUnit 4 tests, and answer the JUnit questions asked in QA and SDET interviews.
+
+## Technology stack
+
+| Part | Version | Why |
+| --- | --- | --- |
+| Java | 25 (LTS) | enforced by the build |
+| Maven | 3.10.3 via `./mvnw` | the wrapper downloads it; no Maven install needed |
+| JUnit | 6.1.3 (Jupiter, Platform, Suite) | through the `junit-bom` |
+| JUnit Vintage | 6.1.3 | runs the JUnit 4 examples in topic 19 (deprecated: for migrations only) |
+| AssertJ | 3.27.7 | fluent and soft assertions |
+| Mockito | 5.25.0 | mocks in topic 16 |
+| Selenium | 4.55.0 | browser tests; Selenium Manager finds the drivers |
+| SLF4J | 2.0.20 | logging from tests and extensions |
+| JaCoCo, Surefire report | 0.8.16, 3.7.0 | coverage and HTML test reports |
+
+## Architecture
+
+```
+JUnit_Maven/
+├── pom.xml                      dependencies, plugins, profiles (smoke, no-browser)
+├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
+├── docker-compose.yml           local Selenium Grid (topic 18)
+└── src
+    ├── main/java/com/lodi/junit
+    │   ├── App.java             the first class under test
+    │   └── domain/              Calculator, PasswordPolicy, Item, ShoppingCart, TaxRateProvider
+    └── test
+        ├── java/com/lodi/junit
+        │   ├── t01_basics … t16_mocking     one package per topic
+        │   ├── t17_selenium/                tests, pages/ (page objects), support/ (extension, browsers, site)
+        │   ├── t18_remote_grid/             RemoteWebDriver on a Grid
+        │   └── t19_junit4_migration/        JUnit 4 versions, run on the Vintage engine
+        └── resources
+            ├── junit-platform.properties    parallel, timeout and temp dir settings
+            ├── simplelogger.properties      log format
+            ├── data/passwords.csv           test data for @CsvFileSource
+            └── site/                        practice pages for the browser tests
+```
+
+Browser tests use pages in `src/test/resources/site`, served by the JDK's own HTTP server on a free local
+port. Public demo sites go offline, change their HTML or block bots; a site that ships with the tests
+behaves the same everywhere. Only topic 18 talks to the internet (Selenium's own test page, from the Grid).
+
+## Learning roadmap
+
+| # | Topic | Start with |
+| --- | --- | --- |
+| 1 | Basics: Arrange-Act-Assert, naming, running one test | `t01_basics/CalculatorTest` |
+| 2 | Assertions: Jupiter, AssertJ, soft assertions | `t02_assertions` |
+| 3 | Lifecycle and test instances | `t03_lifecycle/LifecycleTest` |
+| 4 | Display names | `t04_display_names` |
+| 5 | Conditions and assumptions | `t05_conditions` |
+| 6 | Tags and filtering | `t06_tags/TaggedTest` |
+| 7 | Parameterized (data-driven) tests | `t07_parameterized` |
+| 8 | Nested tests | `t08_nested/ShoppingCartTest` |
+| 9 | Repeated tests | `t09_repeated` |
+| 10 | Dynamic tests | `t10_dynamic` |
+| 11 | Timeouts | `t11_timeouts` |
+| 12 | Test order | `t12_order` |
+| 13 | Extensions | `t13_extensions/ExtensionsTest` |
+| 14 | Parallel execution | `t14_parallel` |
+| 15 | Suites | `t15_suites/SmokeSuite` |
+| 16 | Mocking with Mockito | `t16_mocking` |
+| 17 | Selenium with JUnit | `t17_selenium/LoginTest` |
+| 18 | Remote execution on a Grid | `t18_remote_grid` |
+| 19 | JUnit 4 and migrating | `t19_junit4_migration` |
+
+Details, the JUnit 4 to Jupiter table and what to learn next: [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md).
+
+## Prerequisites
+
+- **JDK 25** (for example Eclipse Temurin). `java -version` should print 25. No Maven install needed.
+- **Chrome** for the browser tests (topic 17). Firefox or Edge work too. No driver downloads: Selenium Manager does it.
+- **Docker**, only for a local Grid (topic 18).
+
+## Running tests
+
+All commands run in the `JUnit_Maven` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
+
+| What | Command |
+| --- | --- |
+| Everything, with coverage | `./mvnw verify` |
+| Everything except browser and Grid tests | `./mvnw verify -Pno-browser` |
+| One class | `./mvnw test -Dtest=CalculatorTest` |
+| One method | `./mvnw test -Dtest=CalculatorTest#addsTwoNumbers` |
+| One topic | `./mvnw test -Dtest='com.lodi.junit.t07_parameterized.**'` |
+| Smoke tests only | `./mvnw test -Psmoke` or `-Dgroups=smoke` |
+| Tag expressions | `./mvnw test -Dgroups="regression & !slow"` |
+| A suite | `./mvnw test -Dtest=SmokeSuite` |
+| Browser tests on Firefox, visible | `./mvnw test -Dgroups=ui -Dbrowser=firefox -Dheadless=false` |
+| Everything in parallel | `./mvnw test -Djunit.jupiter.execution.parallel.mode.default=concurrent` |
+| On a Selenium Grid | `docker compose up -d` then `SELENIUM_REMOTE_URL=http://localhost:4444 ./mvnw test -Dgroups=remote` |
+
+## Reports
+
+| Report | Command | Open |
+| --- | --- | --- |
+| Surefire XML and text (CI tools read these) | `./mvnw test` | `target/surefire-reports/` |
+| HTML test report | `./mvnw verify surefire-report:report-only` | `target/reports/surefire.html` |
+| Code coverage | `./mvnw verify` | `target/site/jacoco/index.html` |
+| Screenshots of failed browser tests | automatic | `target/screenshots/` |
+
+## Configuration
+
+| Setting | System property | Environment variable | Default |
+| --- | --- | --- | --- |
+| Browser (chrome, firefox, edge) | `-Dbrowser=` | `BROWSER` | `chrome` |
+| Headless | `-Dheadless=` | `HEADLESS` | `true` |
+| Selenium Grid address | `-Dselenium.remote.url=` | `SELENIUM_REMOTE_URL` | none: Grid tests are skipped |
+| JUnit Platform settings | `-Djunit.jupiter...` | | `src/test/resources/junit-platform.properties` |
+
+A system property beats an environment variable, so a one-off command can override a CI setting.
+No passwords or keys live in the code; a cloud Grid's key belongs in its URL in a CI secret.
+
+## IDE setup
+
+- **IntelliJ IDEA**: File > Open > `JUnit_Maven/pom.xml` > Open as Project. Set the project SDK to 25. Run
+  any test with the green arrow; set system properties (such as `-Dheadless=false`) in the run configuration.
+- **Eclipse**: File > Import > Maven > Existing Maven Projects > `JUnit_Maven`. Needs a JDK 25 under
+  Preferences > Java > Installed JREs. Right-click a class > Run As > JUnit Test.
+- **VS Code**: install the "Extension Pack for Java", open the `JUnit_Maven` folder, and use the Testing view.
+
+More, including common errors: [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+
+## CI/CD
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request:
+
+- `verify` on Ubuntu and Windows: every test, browser tests on headless Chrome, coverage and HTML reports uploaded.
+- `browser tests`: the ui tests again on Firefox (Ubuntu) and Edge (Windows).
+- `remote tests`: a `selenium/standalone-chrome` container acts as the Grid, and the job fails if the remote tests were skipped.
+
+Dependabot proposes Maven and GitHub Actions updates weekly, grouped (JUnit, Selenium, test libraries, plugins).
+
+## Best practices this repository follows
+
+- One behaviour per test, named so a failure reads like a sentence; no `assertTrue(true)`.
+- Tests are independent: a new instance per test, set-up in `@BeforeEach`, no shared mutable state.
+- Explicit waits, never `Thread.sleep`, in browser tests; one browser per test, always quit.
+- Locators live in page objects; ids and `data-testid` attributes over long XPath.
+- Configuration from system properties and environment variables, never hard-coded URLs or keys.
+- Skip with a reason (assumption, condition) rather than fail for a missing environment.
+
+## Interview preparation
+
+[docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) has beginner, intermediate and advanced questions,
+enterprise scenarios, common mistakes and trade-offs for every topic, each linked to the code that answers it.
+[docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md) explains why enterprises use each approach and when not to.
+
+## Modernization
+
+This repository started in 2021 as a Maven quickstart with one JUnit 4 test and a CrossBrowserTesting
+example. [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md) is the validation report: scores,
+file-by-file changes, dependencies, compatibility, risks and future work. [CHANGELOG.md](CHANGELOG.md) lists the changes.
+
+## Future enhancements
+
+- Allure or ExtentReports reporting, and a GitHub Pages copy of the HTML report.
+- API testing with REST Assured and WireMock in a topic of its own.
+- Testcontainers for a database-backed integration test.
+- Mutation testing with PIT to measure test quality beyond coverage.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
