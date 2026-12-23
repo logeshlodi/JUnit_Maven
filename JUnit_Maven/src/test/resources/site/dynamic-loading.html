@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dynamic loading</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Dynamic loading</h1>
+  <p>The text appears about one second after you press Start, like data from a slow API.</p>
+  <button id="start" type="button">Start</button>
+  <p id="loading" hidden>Loading...</p>
+  <h2 id="finish" hidden>Hello World!</h2>
+  <script>
+    document.getElementById('start').addEventListener('click', () => {
+      document.getElementById('loading').hidden = false;
+      setTimeout(() => {
+        document.getElementById('loading').hidden = true;
+        document.getElementById('finish').hidden = false;
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-package com.lodi.junit.legacy.junit4;
+package com.lodi.junit.t19_junit4_migration;
 
 import static org.junit.Assume.assumeTrue;
 
@@ -14,7 +14,7 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 
 /**
  * The original remote test, kept in JUnit 4 style to compare with
- * {@code com.lodi.junit.remote.RemoteBrowserTest}.
+ * {@code com.lodi.junit.t18_remote_grid.RemoteBrowserTest}.
  *
  * <p>It still shows {@code @Before}/{@code @After} and {@code DesiredCapabilities} with a
  * vendor block (the original sent {@code "cbt:options"} to CrossBrowserTesting, which has been

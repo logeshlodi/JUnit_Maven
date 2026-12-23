@@ -1,4 +1,4 @@
-package com.lodi.junit.legacy.junit4;
+package com.lodi.junit.t19_junit4_migration;
 
 import static org.junit.Assert.assertEquals;
 
@@ -7,7 +7,7 @@ import org.junit.Test;
 import com.lodi.junit.App;
 
 /**
- * The same checks as {@code com.lodi.junit.AppTest}, written in JUnit 4.
+ * The same checks as {@code com.lodi.junit.t01_basics.AppTest}, written in JUnit 4.
  *
  * <p>It runs on the JUnit Vintage engine next to the Jupiter tests. Compare the two files:
  * <ul>

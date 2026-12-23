@@ -28,11 +28,20 @@
         <assertj.version>3.27.7</assertj.version>
         <selenium.version>4.55.0</selenium.version>
         <slf4j.version>2.0.20</slf4j.version>
+        <mockito.version>5.25.0</mockito.version>
 
         <!-- Plugins -->
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
         <surefire.plugin.version>3.7.0</surefire.plugin.version>
         <enforcer.plugin.version>3.7.0</enforcer.plugin.version>
+        <dependency.plugin.version>3.11.0</dependency.plugin.version>
+        <jacoco.plugin.version>0.8.16</jacoco.plugin.version>
+        <surefire.report.plugin.version>3.7.0</surefire.report.plugin.version>
+        <site.plugin.version>3.22.0</site.plugin.version>
+        <project.info.plugin.version>3.9.0</project.info.plugin.version>
+
+        <!-- Filled by JaCoCo's prepare-agent goal; empty when coverage is skipped (-Djacoco.skip). -->
+        <argLine></argLine>
     </properties>
 
     <dependencyManagement>
@@ -68,6 +77,27 @@
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <version>${junit4.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Topic 15: @Suite classes. -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Topic 16: mocks. mockito-junit-jupiter brings MockitoExtension. -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
 
@@ -142,11 +172,95 @@
                 </configuration>
             </plugin>
             <plugin>
+                <!-- Sets the property org.mockito:mockito-core:jar to the jar's path, for the agent below. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>${dependency.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- Code coverage of src/main: target/site/jacoco/index.html after ./mvnw verify. -->
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <!-- Surefire 3.x finds the JUnit Platform by itself and runs every engine on the classpath. -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.plugin.version}</version>
+                <configuration>
+                    <!--
+                      @{argLine}: JaCoCo's agent. Mockito's agent is loaded up front, as Mockito asks,
+                      because Java 21+ warns about (and will block) agents attached at run time.
+                      ByteBuddy, used by Mockito and AssertJ, still calls sun.misc.Unsafe; the last flag
+                      silences Java 25's warning about that until ByteBuddy moves off it.
+                    -->
+                    <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar} -Xshare:off --sun-misc-unsafe-memory-access=allow</argLine>
+                    <!-- Browser tests (topic 17) and Grid tests (topic 18) report a skip reason; show it. -->
+                    <trimStackTrace>false</trimStackTrace>
+                    <statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
+                        <usePhrasedFileName>false</usePhrasedFileName>
+                        <usePhrasedTestSuiteClassName>true</usePhrasedTestSuiteClassName>
+                        <usePhrasedTestCaseClassName>true</usePhrasedTestCaseClassName>
+                        <usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>
+                    </statelessTestsetReporter>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- HTML test report: ./mvnw verify surefire-report:report-only, then open target/reports/surefire.html -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>${surefire.report.plugin.version}</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-site-plugin</artifactId>
+                <version>${site.plugin.version}</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-project-info-reports-plugin</artifactId>
+                <version>${project.info.plugin.version}</version>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Topic 6: ./mvnw test -Psmoke runs only @Tag("smoke") tests. -->
+        <profile>
+            <id>smoke</id>
+            <properties>
+                <groups>smoke</groups>
+            </properties>
+        </profile>
+        <!-- For machines without a browser: ./mvnw verify -Pno-browser skips topic 17 and 18. -->
+        <profile>
+            <id>no-browser</id>
+            <properties>
+                <excludedGroups>ui,remote</excludedGroups>
+            </properties>
+        </profile>
+    </profiles>
 </project>
