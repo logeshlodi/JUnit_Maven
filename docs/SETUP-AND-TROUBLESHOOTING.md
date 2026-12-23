@@ -3,7 +3,7 @@
 ## Step-by-step setup
 
 1. Install JDK 25. Check: `java -version` prints `25`. On Windows set `JAVA_HOME` to the JDK folder.
-2. Clone: `git clone https://github.com/logeshlodi/JUnit_Maven.git` and `cd JUnit_Maven/JUnit_Maven`.
+2. Clone: `git clone https://github.com/logeshlodi/JUnit_Maven.git` and `cd JUnit_Maven`.
 3. Build and test: `./mvnw verify` (Windows: `mvnw.cmd verify`). The first run downloads Maven and the libraries.
 4. Open the HTML coverage report: `target/site/jacoco/index.html`.
 5. Optional, for topic 18: install Docker and run `docker compose up -d` in this folder.
@@ -24,7 +24,7 @@
 ## IDE configuration
 
 **IntelliJ IDEA**
-1. File > Open > select `JUnit_Maven/pom.xml` > Open as Project.
+1. File > Open > select `pom.xml` > Open as Project.
 2. File > Project Structure > SDK: 25; language level: 25.
 3. Run a test: the green arrow next to the class or method. For browser options, edit the run
    configuration and add VM options such as `-Dbrowser=firefox -Dheadless=false`.

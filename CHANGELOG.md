@@ -1,5 +1,10 @@
 # Changelog
 
+## Project folder flattened (December 2026)
+
+- The project files moved from the `JUnit_Maven/` subfolder to the repository root, so a clone opens
+  straight into the project. CI, Dependabot, ignore rules and docs now use root paths.
+
 ## 2026-12 modernization
 
 ### Foundation (pull request 2)
