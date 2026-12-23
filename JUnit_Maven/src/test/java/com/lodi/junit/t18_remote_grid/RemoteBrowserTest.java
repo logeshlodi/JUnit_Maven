@@ -1,4 +1,4 @@
-package com.lodi.junit.remote;
+package com.lodi.junit.t18_remote_grid;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;

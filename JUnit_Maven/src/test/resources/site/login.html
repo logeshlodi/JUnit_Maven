@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Login</h1>
+  <p>Use <b>student</b> and <b>Password123</b>.</p>
+  <form id="login" novalidate>
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="off">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="off">
+    <button id="submit" type="submit" data-testid="login-button">Log in</button>
+  </form>
+  <div id="flash" class="flash" role="alert" hidden></div>
+  <button id="logout" type="button" hidden>Log out</button>
+  <script>
+    const form = document.getElementById('login');
+    const flash = document.getElementById('flash');
+    const logout = document.getElementById('logout');
+    function show(kind, text) {
+      flash.className = 'flash ' + kind;
+      flash.textContent = text;
+      flash.hidden = false;
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      if (user === '') { show('error', 'Username is required'); return; }
+      if (user !== 'student') { show('error', 'Your username is invalid!'); return; }
+      if (pass !== 'Password123') { show('error', 'Your password is invalid!'); return; }
+      form.hidden = true;
+      logout.hidden = false;
+      show('success', 'You are logged in as student');
+    });
+    logout.addEventListener('click', () => {
+      form.reset();
+      form.hidden = false;
+      logout.hidden = true;
+      show('success', 'You logged out');
+    });
+  </script>
+</body>
+</html>
