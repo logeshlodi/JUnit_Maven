@@ -1,7 +1,7 @@
 # Learning roadmap
 
 Work through the topics in order. Each one is a package under
-`JUnit_Maven/src/test/java/com/lodi/junit`; its `package-info.java` says what it teaches.
+`src/test/java/com/lodi/junit`; its `package-info.java` says what it teaches.
 For each topic: read the test, run it (`./mvnw test -Dtest=ClassName`), break it on purpose to see
 the failure message, then answer the topic's questions in [INTERVIEW-PREP.md](INTERVIEW-PREP.md).
 
