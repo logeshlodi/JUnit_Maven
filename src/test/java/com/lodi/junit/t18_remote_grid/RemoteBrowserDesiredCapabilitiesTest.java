@@ -1,11 +1,15 @@
 package com.lodi.junit.t18_remote_grid;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.URL;
 import java.time.Duration;
+import java.util.Base64;
 import java.util.Map;
 
 import org.junit.jupiter.api.AfterAll;
@@ -17,6 +21,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestMethodOrder;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -42,14 +47,16 @@ import org.openqa.selenium.remote.SessionId;
  * {@code SELENIUM_REMOTE_URL} or {@code -Dselenium.remote.url} (the CrossBrowserTesting hub and
  * its key in the URL are gone, and CrossBrowserTesting is retired); browser options classes
  * replace {@code DesiredCapabilities}; no pinned browser version; the class is skipped, not
- * failed, when no Grid is set.
+ * failed, when no Grid is set; it opens the repo's own copy of the web form (see {@link #page()}),
+ * not the live selenium.dev page, unless {@code -Dremote.page.url} says otherwise.
  */
 @Tag("remote")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class RemoteBrowserDesiredCapabilitiesTest {
 
-    private static final String PAGE = "https://www.selenium.dev/selenium/web/web-form.html";
+    /** The live page this example used to open; still used when {@code -Dremote.page.url} names it. */
+    static final String LIVE_PAGE = "https://www.selenium.dev/selenium/web/web-form.html";
 
     private RemoteWebDriver driver;
     private SessionId firstSession;
@@ -75,9 +82,10 @@ class RemoteBrowserDesiredCapabilitiesTest {
     @Test
     @Order(1)
     @DisplayName("opens a page in the shared remote browser and reads its title")
-    void testToDo() {
-        driver.get(PAGE);
+    void testToDo() throws IOException {
+        driver.get(page());
         assertEquals("Web form", driver.getTitle());
+        assertTrue(driver.findElement(By.id("my-text-id")).isDisplayed(), "the form's text field is shown");
     }
 
     @Test
@@ -92,6 +100,26 @@ class RemoteBrowserDesiredCapabilitiesTest {
     void tearDown() {
         if (driver != null) {
             driver.quit();
+        }
+    }
+
+    /**
+     * The page to open. By default the repo's own copy ({@code src/test/resources/site/web-form.html}),
+     * sent to the Grid browser as a {@code data:} URL: the browser runs in another container or machine,
+     * so it cannot reach a server on this JVM's 127.0.0.1, and CI must not depend on a live site.
+     * {@code -Dremote.page.url=...} or {@code REMOTE_PAGE_URL} opens a real URL instead, for example
+     * {@link #LIVE_PAGE}.
+     */
+    private static String page() throws IOException {
+        String url = setting("remote.page.url", "REMOTE_PAGE_URL");
+        if (!url.isBlank()) {
+            return url;
+        }
+        try (InputStream html = RemoteBrowserDesiredCapabilitiesTest.class.getResourceAsStream("/site/web-form.html")) {
+            if (html == null) {
+                throw new IllegalStateException("src/test/resources/site/web-form.html is missing");
+            }
+            return "data:text/html;charset=utf-8;base64," + Base64.getEncoder().encodeToString(html.readAllBytes());
         }
     }
 

@@ -128,3 +128,17 @@ jobs:
           name: surefire-reports-remote
           path: target/surefire-reports
           if-no-files-found: ignore
+      - name: Laptop Grid example against the live selenium.dev page (does not block)
+        # RemoteBrowserDesiredCapabilitiesTest opens the repo's own copy of the web form above.
+        # This step opens the live page it used to open; a slow or changed site only shows a warning.
+        continue-on-error: true
+        run: >-
+          ./mvnw -B -ntp test -Dtest=RemoteBrowserDesiredCapabilitiesTest -Djacoco.skip=true
+          -Dremote.page.url=https://www.selenium.dev/selenium/web/web-form.html
+      - name: Upload test reports (live page)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: surefire-reports-remote-live
+          path: target/surefire-reports
+          if-no-files-found: ignore

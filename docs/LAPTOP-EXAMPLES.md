@@ -10,7 +10,7 @@ laptop version is kept next to it as a second approach, so the topic shows more 
 | Topic | Modernized example | Second approach (laptop) | What is different |
 | --- | --- | --- | --- |
 | 3. Lifecycle | `t03_lifecycle/LifecycleTest`, `PerClassLifecycleTest` | `t03_lifecycle/LoginTests` | Same hook order, told as a UI suite: a DB connection per class, a browser per test. Nothing real is opened, so it runs offline. |
-| 18. Remote Grid | `t18_remote_grid/RemoteBrowserTest` (new session per test), `t19_junit4_migration/RemoteBrowserJUnit4Test` (JUnit 4 original) | `t18_remote_grid/RemoteBrowserDesiredCapabilitiesTest` | JUnit 5 with `@TestInstance(PER_CLASS)`, so `@BeforeAll` opens one Grid session for the whole class and a second test proves the session is reused. |
+| 18. Remote Grid | `t18_remote_grid/RemoteBrowserTest` (new session per test), `t19_junit4_migration/RemoteBrowserJUnit4Test` (JUnit 4 original) | `t18_remote_grid/RemoteBrowserDesiredCapabilitiesTest` | JUnit 5 with `@TestInstance(PER_CLASS)`, so `@BeforeAll` opens one Grid session for the whole class and a second test proves the session is reused. It opens the repo's own `site/web-form.html` (as a `data:` URL the Grid browser can load); `-Dremote.page.url=https://www.selenium.dev/selenium/web/web-form.html` opens the live page, which CI also tries in a step that does not block. |
 
 ## Run them
 
