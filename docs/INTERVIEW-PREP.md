@@ -1,0 +1,237 @@
+# Interview preparation
+
+Questions come in three levels. Short answers follow each question; the code that proves the answer is
+named in brackets. Practise by answering aloud first, then reading the code.
+
+Official references: [JUnit User Guide](https://docs.junit.org/current/user-guide/),
+[AssertJ](https://assertj.github.io/doc/), [Mockito](https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html),
+[Selenium documentation](https://www.selenium.dev/documentation/),
+[Maven Surefire and JUnit 5 Platform](https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html).
+
+---
+
+## 1. Basics and assertions (topics 1, 2)
+
+**Beginner**
+- *What are the parts of JUnit 5/6?* The Platform (launches tests, used by Maven and IDEs), Jupiter (the
+  API and engine for new tests) and Vintage (runs JUnit 3 and 4 tests). [pom.xml]
+- *What does a good unit test look like?* Arrange, Act, Assert; one behaviour; a name that says the behaviour;
+  fast and independent. [`t01_basics/CalculatorTest`]
+- *Order of arguments in `assertEquals`?* Expected first, actual second, optional message last. Swapping them
+  gives a misleading failure message.
+
+**Intermediate**
+- *`assertAll` vs several asserts?* `assertAll` runs every check and reports all failures together; separate
+  asserts stop at the first failure. [`JupiterAssertionsTest#groupedAssertionsReportEveryFailureAtOnce`]
+- *`assertThrows` vs `assertThrowsExactly`?* The first passes for subclasses too; the second only for that exact type.
+- *How do you compare doubles?* With a delta: `assertEquals(0.333, actual, 0.001)`. For money, use `BigDecimal`.
+- *Why AssertJ?* Fluent, discoverable, readable failure messages, rich checks on collections, exceptions,
+  dates; soft assertions. [`AssertJAssertionsTest`]
+
+**Advanced**
+- *Hard vs soft assertions in UI tests?* Hard stops at the first broken step, which is right for a precondition;
+  soft collects independent checks on one page (labels, prices) so one run shows every problem.
+- *Why pass a `Supplier<String>` as the message?* It is only built if the assertion fails, which matters
+  when the message is expensive.
+
+**Common mistakes:** `assertTrue(a.equals(b))` (useless message), asserting nothing, catching exceptions with
+`try/fail/catch` instead of `assertThrows`, several unrelated behaviours in one test.
+
+---
+
+## 2. Lifecycle (topic 3)
+
+**Beginner**
+- *Name the lifecycle annotations and their order.* `@BeforeAll` (once), then for each test `@BeforeEach`,
+  `@Test`, `@AfterEach`, finally `@AfterAll` (once). [`t03_lifecycle/LifecycleTest`]
+- *Why must `@BeforeAll` be static?* Because by default JUnit creates a new instance per test, so there is no
+  instance yet when it runs.
+
+**Intermediate**
+- *What does `@TestInstance(PER_CLASS)` change?* One instance for all tests: `@BeforeAll` can be non-static and
+  fields keep their values between tests. [`PerClassLifecycleTest`]
+- *Where do you open and close a browser?* `@BeforeEach`/`@AfterEach`, or better an extension, so each test
+  gets a clean browser. [`t17_selenium/support/BrowserExtension`]
+
+**Advanced**
+- *How do lifecycle methods behave with `@Nested` and inheritance?* Outer `@BeforeEach` runs before inner;
+  superclass lifecycle methods run before subclass ones, unless overridden.
+
+**Trade-off:** sharing an expensive fixture (`@BeforeAll`, PER_CLASS) makes the suite faster but tests can affect
+each other. Share only read-only resources.
+
+---
+
+## 3. Organising and selecting tests (topics 4, 5, 6, 12, 15)
+
+**Beginner**
+- *How do you skip a test?* `@Disabled("reason or ticket")`. [`t05_conditions`]
+- *How do you run only smoke tests?* Tag them and run `./mvnw test -Dgroups=smoke`. [`t06_tags`]
+
+**Intermediate**
+- *Condition vs assumption?* Conditions (`@EnabledOnOs`, `@EnabledIfSystemProperty`) are decided before the test;
+  assumptions (`assumeTrue`) inside the test, for facts only known at run time. Both report the test as skipped.
+- *How do you avoid typos in tags?* A composed annotation such as `@Smoke`. [`t06_tags/Smoke`]
+- *Do JUnit tests run in a fixed order?* Deterministic but deliberately not obvious; choose an order with
+  `@TestMethodOrder` only for step-by-step flows. [`t12_order`]
+
+**Advanced**
+- *Suites or tags?* Tags keep the selection on the test and work from the command line and CI; suites help when a
+  team wants a named, versioned set. [`t15_suites`]
+- *How do you name tests for a report a manager reads?* `@DisplayName`, a `DisplayNameGenerator`, or
+  `@IndicativeSentencesGeneration` with `@Nested`. [`t04_display_names`]
+
+**Real scenario:** "The nightly regression takes 3 hours; release checks need 10 minutes." Tag a smoke set
+on the critical journeys, run it on every pull request, and run the full regression nightly.
+
+---
+
+## 4. Data-driven, nested, repeated and dynamic tests (topics 7 to 10)
+
+**Beginner**
+- *How do you run one test with several inputs?* `@ParameterizedTest` plus a source such as `@ValueSource`
+  or `@CsvSource`. [`t07_parameterized/ParameterizedExamplesTest`]
+
+**Intermediate**
+- *Which source for which data?* Values: `@ValueSource`; rows: `@CsvSource`; a data file: `@CsvFileSource`;
+  objects: `@MethodSource` or `@FieldSource`; generated data: a custom `ArgumentsProvider`. [`CustomSourcesTest`]
+- *How do you turn a row into an object?* `ArgumentsAccessor` or an `ArgumentsAggregator`; aggregated
+  parameters come last.
+- *What is `@Nested` for?* Grouping tests by situation with shared set-up per level. [`t08_nested`]
+
+**Advanced**
+- *Parameterized vs dynamic tests?* Parameterized when the cases are known at compile time; `@TestFactory`
+  when they are only known at run time. Dynamic tests do not get `@BeforeEach` around each case. [`t10_dynamic`]
+- *How would you hunt a flaky test?* `@RepeatedTest(100, failureThreshold = 1)` locally, random method order,
+  then fix the shared state or timing it reveals. [`t09_repeated`]
+- *How does TestNG's `@DataProvider` compare?* Similar to `@MethodSource`; TestNG can run provider rows in parallel
+  with `parallel = true`.
+
+**Common mistakes:** huge CSV tables nobody can read; test data with real customer data; no display name
+pattern, so the report shows `[1]`, `[2]`.
+
+---
+
+## 5. Timeouts and parallel execution (topics 11, 14)
+
+**Intermediate**
+- *`assertTimeout` vs `assertTimeoutPreemptively`?* The first waits for the code then fails if slow; the second
+  aborts it, but runs it in another thread, which breaks `ThreadLocal` and transactions. [`t11_timeouts`]
+- *How do you switch on parallel execution?* `junit.jupiter.execution.parallel.enabled=true` and a mode in
+  `junit-platform.properties`; opt classes in with `@Execution(CONCURRENT)`. [`t14_parallel`]
+
+**Advanced**
+- *How do you keep parallel tests safe?* No shared mutable state, one browser per test, unique test data,
+  `@ResourceLock` around shared resources, thread-safe extensions (state in the `ExtensionContext.Store`).
+- *What limits parallel browser tests?* CPU and memory on the machine or Grid slots; measure, do not guess.
+
+**Performance:** parallel runs cut wall time when tests wait on I/O (browsers, HTTP). CPU-bound unit tests gain little.
+
+---
+
+## 6. Extensions (topic 13)
+
+**Intermediate**
+- *What replaced runners and rules?* Extensions: callbacks (`BeforeEachCallback`...), `ParameterResolver`,
+  `TestWatcher`, `TestExecutionExceptionHandler`, registered with `@ExtendWith` or `@RegisterExtension`. [`t13_extensions`]
+- *Name built-in injected parameters.* `TestInfo`, `TestReporter`, `RepetitionInfo`, `@TempDir`.
+
+**Advanced**
+- *How do you take a screenshot when a UI test fails?* An extension with `AfterTestExecutionCallback` that checks
+  `getExecutionException()` while the browser is still open. [`t17_selenium/support/BrowserExtension`]
+- *Why keep extension state in the Store?* One extension instance serves many tests, possibly in parallel.
+- *How do you share a resource across the whole run?* Put an `AutoCloseable` in the root context's store;
+  JUnit closes it at the end. [`BrowserExtension#site`]
+
+**Real scenario:** "Every test class extends `BaseTest`, and it grew to 2,000 lines." Split it into focused
+extensions (driver, reporting, test data) that classes opt into with one annotation such as `@BrowserTest`.
+
+---
+
+## 7. Mocking (topic 16)
+
+**Beginner**
+- *Why mock?* To test a class without its slow or unavailable dependencies, and to choose their answers.
+
+**Intermediate**
+- *Mock vs stub vs spy?* A stub returns canned answers; a mock also lets you verify calls; a spy wraps a real
+  object. [`t16_mocking`, `t08_nested` uses a hand-written stub]
+- *What does strict stubbing catch?* Stubs the test never used, a sign of copy-and-paste set-up.
+
+**Advanced**
+- *Why does this repository load Mockito as a `-javaagent`?* Java 21+ warns about agents attached at run time and
+  will block them; Mockito's inline mock maker needs an agent. [pom.xml, surefire `argLine`]
+- *When not to mock?* Value objects, the class under test, and anything cheap and deterministic. Over-mocking
+  tests the mocks.
+
+---
+
+## 8. Selenium with JUnit and Grid (topics 17, 18)
+
+**Beginner**
+- *Implicit vs explicit wait?* Implicit applies to every lookup; explicit (`WebDriverWait`) waits for one
+  condition. Use explicit waits; never mix both. [`pages/DynamicLoadingPage`]
+- *What is the Page Object Model?* A class per page that owns the locators and offers actions in the page's own
+  words. [`pages/LoginPage`]
+
+**Intermediate**
+- *How do you choose the browser at run time?* A system property or environment variable read by a factory.
+  [`support/Browser`]
+- *Why did `System.setProperty("webdriver.chrome.driver", ...)` disappear?* Selenium Manager (4.6+) finds or
+  downloads the driver.
+- *Why a local practice site?* Public demo sites go offline, change or block bots; tests must be repeatable.
+
+**Advanced**
+- *How do you run the same tests locally and on a Grid or cloud?* `RemoteWebDriver` with browser options and a
+  URL from configuration; vendor options under a prefixed capability such as `bstack:options`. [`t18_remote_grid`]
+- *Why `ChromeOptions` instead of `DesiredCapabilities`?* Type-safe and the documented Selenium 4 API.
+- *How do you make browser tests reliable in CI?* Headless, fixed window size, explicit waits, isolated data,
+  one browser per test, screenshots and logs as artifacts, retry only for known infrastructure failures.
+
+**Security:** never put a cloud key in code or a URL in the repository; use CI secrets. Do not commit
+screenshots that show personal data.
+
+---
+
+## 9. Maven, reports and CI
+
+- *How does Maven find JUnit 5/6 tests?* Surefire 3 detects the JUnit Platform on the test classpath and runs
+  every engine (Jupiter, Vintage, Suite).
+- *Why the JUnit BOM?* One version for every JUnit artifact, so they never mismatch.
+- *What is the Maven wrapper for?* Everyone and CI use the same Maven version without installing it.
+- *Coverage: is 90% good?* Coverage shows what ran, not what was checked. Combine it with good assertions; mutation
+  testing (PIT) measures that.
+- *How do CI servers show JUnit results?* They read the XML in `target/surefire-reports`.
+
+---
+
+## 10. JUnit 4 and migration (topic 19)
+
+- *Main differences?* Packages, annotation names, assertion message position, public visibility, runners and
+  rules replaced by extensions, one runner per class in JUnit 4 vs many extensions in Jupiter. [docs/LEARNING-ROADMAP.md]
+- *How do you migrate a large suite?* Add Vintage, convert in small steps (OpenRewrite helps), keep the build
+  green, remove Vintage at the end.
+- *Can JUnit 4 and Jupiter tests run in one build?* Yes, through the Vintage engine; this repository does.
+
+---
+
+## JUnit vs TestNG (frequently asked)
+
+| | JUnit Jupiter | TestNG |
+| --- | --- | --- |
+| Grouping | `@Tag`, tag expressions | `groups`, `testng.xml` |
+| Data | many `@...Source` annotations | `@DataProvider` |
+| Dependencies between tests | discouraged; `@Order` | `dependsOnMethods` |
+| Parallel | properties file, `@Execution` | `parallel` attribute in `testng.xml` |
+| Extension model | extensions | listeners |
+| Ecosystem | default in Spring Boot, most Java projects | common in UI automation frameworks |
+
+Either works; consistency in a codebase matters more than the choice.
+
+## Best-practice checklist to quote
+
+1. Tests are fast, independent, repeatable, self-checking and timely (FIRST).
+2. One behaviour per test, readable name, Arrange-Act-Assert.
+3. No sleeps, no shared mutable state, no order dependencies.
+4. Configuration and secrets outside the code.
+5. Fail with a clear message; skip with a reason.
