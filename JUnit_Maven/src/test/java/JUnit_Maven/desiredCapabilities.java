@@ -3,10 +3,10 @@ package JUnit_Maven;
 
 import java.net.URL;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.After;
-import org.junit.Assert;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import java.util.HashMap;
@@ -16,7 +16,7 @@ public class desiredCapabilities {
     private String score;
     //private desiredCapabilities api;
 
-    @Before
+    @BeforeAll
     public void setUp() throws Exception {
         String username = System.getenv("CBTUSRNAME").replaceAll("@", "%40");
         String authkey = System.getenv("CBTAUTH");
@@ -48,12 +48,12 @@ public class desiredCapabilities {
         // test 1: Get title.
         driver.get("https://www.whatsmybrowser.org");
         // test 2:check what title equals.
-        Assert.assertEquals("What browser am I using?", driver.getTitle());
+        Assertions.assertEquals("What browser am I using?", driver.getTitle());
         System.out.println(driver.getTitle());
         score = "Pass";
     }
 
-    @After
+    @AfterAll
     public void tearDown() throws Exception {
         if (driver != null) {
             // Set the score depending on the tests.

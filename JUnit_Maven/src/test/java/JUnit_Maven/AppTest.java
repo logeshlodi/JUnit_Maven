@@ -1,20 +1,36 @@
 package JUnit_Maven;
 
-import static org.junit.Assert.assertTrue;
+import org.junit.jupiter.api.*;
 
-import org.junit.Test;
+public class AppTest {
 
-/**
- * Unit test for simple App.
- */
-public class AppTest 
-{
-    /**
-     * Rigorous Test :-)
-     */
+    @BeforeAll
+    static void beforeAll() {
+        System.out.println("DB connection created");
+    }
+
+    @BeforeEach
+    void beforeEach() {
+        System.out.println("Opening browser");
+    }
+
     @Test
-    public void shouldAnswerWithTrue()
-    {
-        assertTrue( true );
+    void validLoginTest() {
+        System.out.println("Executing valid login test");
+    }
+
+    @Test
+    void invalidLoginTest() {
+        System.out.println("Executing invalid login test");
+    }
+
+    @AfterEach
+    void afterEach() {
+        System.out.println("Closing browser");
+    }
+
+    @AfterAll
+    static void afterAll() {
+        System.out.println("DB connection closed");
     }
 }
