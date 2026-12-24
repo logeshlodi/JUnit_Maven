@@ -1,5 +1,15 @@
 # Changelog
 
+## Laptop examples brought in (December 2026)
+
+- `t03_lifecycle/LoginTests`: the lifecycle as a UI suite (DB connection per class, browser per test), from the
+  laptop-files branch.
+- `t18_remote_grid/RemoteBrowserDesiredCapabilitiesTest`: the laptop JUnit 5 version of `desiredCapabilities.java`,
+  one Grid session per class with `@TestInstance(PER_CLASS)`; run by CI's `remote` job.
+- `RemoteBrowserDesiredCapabilitiesTest` opens the repo's own `site/web-form.html` instead of the live selenium.dev
+  page; the live page stays available with `-Dremote.page.url` and runs in a non-blocking step of the `remote` job.
+- `docs/LAPTOP-EXAMPLES.md`: where each laptop file went and how it differs.
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `JUnit_Maven/` subfolder to the repository root, so a clone opens

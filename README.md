@@ -69,7 +69,7 @@ behaves the same everywhere. Only topic 18 talks to the internet (Selenium's own
 | --- | --- | --- |
 | 1 | Basics: Arrange-Act-Assert, naming, running one test | `t01_basics/CalculatorTest` |
 | 2 | Assertions: Jupiter, AssertJ, soft assertions | `t02_assertions` |
-| 3 | Lifecycle and test instances | `t03_lifecycle/LifecycleTest` |
+| 3 | Lifecycle and test instances | `t03_lifecycle/LifecycleTest`, `LoginTests` (second approach) |
 | 4 | Display names | `t04_display_names` |
 | 5 | Conditions and assumptions | `t05_conditions` |
 | 6 | Tags and filtering | `t06_tags/TaggedTest` |
@@ -84,10 +84,11 @@ behaves the same everywhere. Only topic 18 talks to the internet (Selenium's own
 | 15 | Suites | `t15_suites/SmokeSuite` |
 | 16 | Mocking with Mockito | `t16_mocking` |
 | 17 | Selenium with JUnit | `t17_selenium/LoginTest` |
-| 18 | Remote execution on a Grid | `t18_remote_grid` |
+| 18 | Remote execution on a Grid | `t18_remote_grid`, `RemoteBrowserDesiredCapabilitiesTest` (one shared session) |
 | 19 | JUnit 4 and migrating | `t19_junit4_migration` |
 
 Details, the JUnit 4 to Jupiter table and what to learn next: [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md).
+More ways to do topics 3 and 18, from the earlier laptop examples: [docs/LAPTOP-EXAMPLES.md](docs/LAPTOP-EXAMPLES.md).
 
 ## Prerequisites
 

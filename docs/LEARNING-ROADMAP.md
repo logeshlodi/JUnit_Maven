@@ -12,7 +12,7 @@ the failure message, then answer the topic's questions in [INTERVIEW-PREP.md](IN
 | 0 | Setup | README "Prerequisites", [SETUP-AND-TROUBLESHOOTING.md](SETUP-AND-TROUBLESHOOTING.md) | build with `./mvnw verify` and run a test from the IDE |
 | 1 | Basics | `t01_basics/AppTest`, `CalculatorTest` | write an Arrange-Act-Assert test and run one class or method |
 | 2 | Assertions | `t02_assertions/JupiterAssertionsTest`, `AssertJAssertionsTest` | pick the right assertion, group checks, test exceptions |
-| 3 | Lifecycle | `t03_lifecycle/LifecycleTest`, `PerClassLifecycleTest` | explain the order of lifecycle methods and why each test gets a new instance |
+| 3 | Lifecycle | `t03_lifecycle/LifecycleTest`, `PerClassLifecycleTest`, `LoginTests` ([more ways](LAPTOP-EXAMPLES.md)) | explain the order of lifecycle methods and why each test gets a new instance |
 | 4 | Display names | `t04_display_names` | make reports readable |
 
 ## Stage 2: controlling what runs (day 2)
@@ -42,7 +42,7 @@ the failure message, then answer the topic's questions in [INTERVIEW-PREP.md](IN
 | 14 | Parallel | `t14_parallel`, `junit-platform.properties` | switch on parallel runs safely |
 | 16 | Mocking | `t16_mocking` | isolate a class from its dependencies with Mockito |
 | 17 | Selenium | `t17_selenium` | build browser tests with an extension, page objects and explicit waits |
-| 18 | Remote Grid | `t18_remote_grid`, `docker-compose.yml` | run the same tests on a Grid or a cloud provider |
+| 18 | Remote Grid | `t18_remote_grid` (incl. `RemoteBrowserDesiredCapabilitiesTest`, [more ways](LAPTOP-EXAMPLES.md)), `docker-compose.yml` | run the same tests on a Grid or a cloud provider |
 | 19 | JUnit 4 migration | `t19_junit4_migration` | read JUnit 4 code and move it to Jupiter |
 
 ## JUnit 4 to JUnit Jupiter
