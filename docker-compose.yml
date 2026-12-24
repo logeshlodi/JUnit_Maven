@@ -1,0 +1,30 @@
+# Topic 18: a local Selenium Grid with a Chrome and a Firefox node.
+#   docker compose up -d
+#   SELENIUM_REMOTE_URL=http://localhost:4444 ./mvnw test -Dgroups=remote
+#   Grid console: http://localhost:4444/ui
+#   docker compose down
+services:
+  selenium-hub:
+    image: selenium/hub:latest
+    ports:
+      - "4442:4442"
+      - "4443:4443"
+      - "4444:4444"
+
+  chrome:
+    image: selenium/node-chrome:latest
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_NODE_MAX_SESSIONS=2
+
+  firefox:
+    image: selenium/node-firefox:latest
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_NODE_MAX_SESSIONS=2
