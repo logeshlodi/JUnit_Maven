@@ -33,7 +33,7 @@
         <!-- Plugins -->
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
         <surefire.plugin.version>3.7.0</surefire.plugin.version>
-        <enforcer.plugin.version>3.7.0</enforcer.plugin.version>
+        <enforcer.plugin.version>3.8.0</enforcer.plugin.version>
         <dependency.plugin.version>3.11.0</dependency.plugin.version>
         <jacoco.plugin.version>0.8.16</jacoco.plugin.version>
         <surefire.report.plugin.version>3.7.0</surefire.report.plugin.version>
