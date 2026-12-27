@@ -169,7 +169,7 @@ jobs:
           echo "Selenium Grid did not become ready" && exit 1
       - name: Run every browser test against its live page
         run: >-
-          ./mvnw -B -ntp test -Dtest='com.lodi.junit.t17_selenium.**,RemoteBrowser*'
+          ./mvnw -B -ntp test -Dtest='io.github.logeshlodi.junit5.lesson17_selenium.**,RemoteBrowser*'
           -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true -Dpractice.site=live
       - name: Totals, and fail if a live test was skipped
         if: always()

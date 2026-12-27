@@ -4,16 +4,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Maven coordinates use lower case with dashes, the usual convention (was JUnit_Maven:JUnit_Maven). -->
-    <groupId>com.lodi</groupId>
-    <artifactId>junit-maven</artifactId>
+    <!-- Maven coordinates follow the shared naming convention: groupId io.github.logeshlodi, artifactId the
+         learning repo's name (was com.lodi:junit-maven, and JUnit_Maven:JUnit_Maven before that). -->
+    <groupId>io.github.logeshlodi</groupId>
+    <artifactId>learn-junit5</artifactId>
     <version>2.0.0-SNAPSHOT</version>
     <name>JUnit Maven</name>
     <description>
         Learning repository: JUnit from the first test to an enterprise setup, built with Maven,
         including Selenium tests and the move from JUnit 4 to JUnit Jupiter.
     </description>
-    <url>https://github.com/logeshlodi/JUnit_Maven</url>
+    <url>https://github.com/logeshlodi/learn-junit5</url>
 
     <properties>
         <!-- One Java version for compiler, enforcer and CI (see .github/workflows/ci.yml). -->
@@ -65,7 +66,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- JUnit 4 examples in com.lodi.junit.legacy run on the Vintage engine, so old and new
+        <!-- JUnit 4 examples in lesson19_junit4_migration run on the Vintage engine, so old and new
              tests run side by side during a migration. Vintage is deprecated in JUnit 6:
              use it only while you migrate. -->
         <dependency>

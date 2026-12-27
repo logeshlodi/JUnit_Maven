@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Shared naming convention
+- Package `com.lodi.junit` to `io.github.logeshlodi.junit5`; topic packages `tNN_topic` to `lessonNN_topic`
+  (for example `t07_parameterized` to `lesson07_parameterized`); `domain`, `pages` and `support` keep their names
+  under the new base.
+- Maven coordinates `com.lodi:junit-maven` to `io.github.logeshlodi:learn-junit5` (versions unchanged).
+- Classes: `App` to `Greeter` (with `AppTest` to `GreeterTest`, `AppJUnit4Test` to `GreeterJUnit4Test`),
+  `LoginTests` to `LoginLifecycleTest`, so every test class ends in `Test`. Surefire runs the same tests.
+- Clearer variable names: `Calculator` operands `a`, `b` to `first`, `second`; `n` to `repetition` or `number`.
+- Docs in lowercase kebab-case: `docs/learning-roadmap.md`, `interview-prep.md`, `enterprise-notes.md`,
+  `setup-and-troubleshooting.md`, `modernization-report.md`, and `docs/LAPTOP-EXAMPLES.md` to `docs/laptop-files.md`.
+- CI, README, docs and Javadoc point at the new names. The repository URL stays the same until the repository
+  itself is renamed.
+
 ## Browser tests on their live sites (December 2026)
 
 - The topic 17 browser tests opened only made-up local pages, so no run showed that they work on a real
