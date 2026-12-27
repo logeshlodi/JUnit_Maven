@@ -1,6 +1,6 @@
 # JUnit with Maven: from the first test to an enterprise setup
 
-[![CI](https://github.com/logeshlodi/JUnit_Maven/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/JUnit_Maven/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-junit5/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-junit5/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-007396)
 ![JUnit 6.1](https://img.shields.io/badge/JUnit-6.1-25A162)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
@@ -38,7 +38,7 @@ Every example is a test that runs, so `./mvnw verify` proves the whole guide sti
 ## Architecture
 
 ```
-JUnit_Maven/
+learn-junit5/
 ├── pom.xml                      dependencies, plugins, profiles (smoke, no-browser)
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           local Selenium Grid (topic 18)
@@ -102,7 +102,7 @@ More ways to do topics 3 and 18, from the earlier laptop examples: [docs/laptop-
 
 ## Running tests
 
-All commands run in the `JUnit_Maven` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
+All commands run in the `learn-junit5` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
 
 | What | Command |
 | --- | --- |
@@ -145,9 +145,9 @@ No passwords or keys live in the code; a cloud Grid's key belongs in its URL in 
 
 - **IntelliJ IDEA**: File > Open > `pom.xml` > Open as Project. Set the project SDK to 25. Run
   any test with the green arrow; set system properties (such as `-Dheadless=false`) in the run configuration.
-- **Eclipse**: File > Import > Maven > Existing Maven Projects > `JUnit_Maven`. Needs a JDK 25 under
+- **Eclipse**: File > Import > Maven > Existing Maven Projects > `learn-junit5`. Needs a JDK 25 under
   Preferences > Java > Installed JREs. Right-click a class > Run As > JUnit Test.
-- **VS Code**: install the "Extension Pack for Java", open the `JUnit_Maven` folder, and use the Testing view.
+- **VS Code**: install the "Extension Pack for Java", open the `learn-junit5` folder, and use the Testing view.
 
 More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 

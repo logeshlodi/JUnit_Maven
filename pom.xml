@@ -14,7 +14,7 @@
         Learning repository: JUnit from the first test to an enterprise setup, built with Maven,
         including Selenium tests and the move from JUnit 4 to JUnit Jupiter.
     </description>
-    <url>https://github.com/logeshlodi/JUnit_Maven</url>
+    <url>https://github.com/logeshlodi/learn-junit5</url>
 
     <properties>
         <!-- One Java version for compiler, enforcer and CI (see .github/workflows/ci.yml). -->

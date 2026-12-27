@@ -3,7 +3,7 @@
 ## Step-by-step setup
 
 1. Install JDK 25. Check: `java -version` prints `25`. On Windows set `JAVA_HOME` to the JDK folder.
-2. Clone: `git clone https://github.com/logeshlodi/JUnit_Maven.git` and `cd JUnit_Maven`.
+2. Clone: `git clone https://github.com/logeshlodi/learn-junit5.git` and `cd learn-junit5`.
 3. Build and test: `./mvnw verify` (Windows: `mvnw.cmd verify`). The first run downloads Maven and the libraries.
 4. Open the HTML coverage report: `target/site/jacoco/index.html`.
 5. Optional, for topic 18: install Docker and run `docker compose up -d` in this folder.
@@ -32,20 +32,20 @@
 
 **Eclipse**
 1. Preferences > Java > Installed JREs: add a JDK 25.
-2. File > Import > Maven > Existing Maven Projects > select the `JUnit_Maven` folder.
+2. File > Import > Maven > Existing Maven Projects > select the `learn-junit5` folder.
 3. Right-click a class > Run As > JUnit Test. VM arguments go in Run Configurations > Arguments.
 4. If Eclipse shows old errors after a pull, right-click the project > Maven > Update Project.
 
 **VS Code**
 1. Install the "Extension Pack for Java" (it includes the Test Runner for Java).
-2. File > Open Folder > `JUnit_Maven`. The Testing view lists every test.
+2. File > Open Folder > `learn-junit5`. The Testing view lists every test.
 3. VM options: add `"java.test.config": { "vmArgs": ["-Dheadless=false"] }` to your user settings.
 
 ## CI execution
 
 GitHub Actions runs [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) on each push and pull request.
 To run the same thing in Jenkins or Azure DevOps, use a JDK 25 agent and call `./mvnw -B -ntp verify`
-in `JUnit_Maven`; publish `target/surefire-reports/*.xml` with the JUnit publisher and archive
+in `learn-junit5`; publish `target/surefire-reports/*.xml` with the JUnit publisher and archive
 `target/screenshots`. For Grid tests, set `SELENIUM_REMOTE_URL` from a credential or secret.
 
 ## Docker execution
