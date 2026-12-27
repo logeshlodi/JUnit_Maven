@@ -7,10 +7,13 @@
 </head>
 <body>
   <h1>Practice site</h1>
-  <p>Served from <code>src/test/resources/site</code> by the tests themselves, so the browser examples never depend on a public demo site.</p>
+  <p>Served from <code>src/test/resources/site</code> by the tests themselves when you run them with
+     <code>-Dpractice.site=local</code> (offline). By default the tests open the live pages these
+     copies follow: the-internet.herokuapp.com and Selenium's own web form.</p>
   <ul>
     <li><a id="login-link" href="login.html">Login form</a></li>
     <li><a id="loading-link" href="dynamic-loading.html">Dynamic loading</a></li>
+    <li><a id="form-link" href="web-form.html">Web form</a></li>
   </ul>
 </body>
 </html>

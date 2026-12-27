@@ -21,7 +21,13 @@ import com.lodi.junit.t17_selenium.support.PracticeSite;
  * browser and hands it to each test as a parameter; the page object hides the locators.
  *
  * <p>Run: {@code ./mvnw test -Dgroups=ui} (Chrome, headless), {@code -Dbrowser=firefox},
- * {@code -Dheadless=false} to watch.
+ * {@code -Dheadless=false} to watch, {@code -Dpractice.site=local} for the offline copy.
+ *
+ * <p>Dec 2026: the tests opened only a made-up local login page (user {@code student}), so they
+ * never showed that the lesson works on a real site. They now open the live
+ * the-internet.herokuapp.com login page by default, with the demo login that page prints for
+ * everyone ({@code tomsmith} / {@code SuperSecretPassword!}) and its own messages. An empty user
+ * name gets the same message as a wrong one there. The local copy follows the live page.
  */
 @BrowserTest
 @DisplayName("Login form")
@@ -32,19 +38,19 @@ class LoginTest {
     @DisplayName("a valid user logs in and out")
     void validLogin(WebDriver driver, PracticeSite site) {
         LoginPage page = new LoginPage(driver).open(site.url("login.html"))
-                .loginAs("student", "Password123");
+                .loginAs("tomsmith", "SuperSecretPassword!");
 
-        assertThat(page.message()).isEqualTo("You are logged in as student");
+        assertThat(page.message()).isEqualTo("You logged into a secure area!");
         assertThat(page.isLoggedIn()).isTrue();
 
-        assertThat(page.logout().message()).isEqualTo("You logged out");
+        assertThat(page.logout().message()).isEqualTo("You logged out of the secure area!");
     }
 
     @ParameterizedTest(name = "user ''{0}'' with password ''{1}'' sees \"{2}\"")
     @CsvSource({
-        "wrong,   Password123, Your username is invalid!",
-        "student, wrong,       Your password is invalid!",
-        "'',      Password123, Username is required"
+        "wrong,    SuperSecretPassword!, Your username is invalid!",
+        "tomsmith, wrong,                Your password is invalid!",
+        "'',       SuperSecretPassword!, Your username is invalid!"
     })
     @DisplayName("invalid logins show the reason")
     void invalidLogin(String username, String password, String expectedMessage, WebDriver driver, PracticeSite site) {

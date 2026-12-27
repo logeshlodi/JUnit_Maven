@@ -9,7 +9,13 @@ import com.lodi.junit.t17_selenium.pages.DynamicLoadingPage;
 import com.lodi.junit.t17_selenium.support.BrowserTest;
 import com.lodi.junit.t17_selenium.support.PracticeSite;
 
-/** Topic 17b: waiting for content that appears later, with an explicit wait in the page object. */
+/**
+ * Topic 17b: waiting for content that appears later, with an explicit wait in the page object.
+ *
+ * <p>Dec 2026: opens the live the-internet.herokuapp.com/dynamic_loading/2 page by default
+ * (the text appears five seconds after Start) instead of only a local page;
+ * {@code -Dpractice.site=local} opens the local copy, which behaves the same.
+ */
 @BrowserTest
 class DynamicLoadingTest {
 

@@ -47,15 +47,18 @@ import org.openqa.selenium.remote.SessionId;
  * {@code SELENIUM_REMOTE_URL} or {@code -Dselenium.remote.url} (the CrossBrowserTesting hub and
  * its key in the URL are gone, and CrossBrowserTesting is retired); browser options classes
  * replace {@code DesiredCapabilities}; no pinned browser version; the class is skipped, not
- * failed, when no Grid is set; it opens the repo's own copy of the web form (see {@link #page()}),
- * not the live selenium.dev page, unless {@code -Dremote.page.url} says otherwise.
+ * failed, when no Grid is set.
+ *
+ * <p>Dec 2026: it opens the live selenium.dev web form by default again, like the other remote
+ * examples, so a learner sees it work on the real page; {@code -Dpractice.site=local} opens the
+ * repo's own copy instead (see {@link #page()}), which the fast CI job uses.
  */
 @Tag("remote")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class RemoteBrowserDesiredCapabilitiesTest {
 
-    /** The live page this example used to open; still used when {@code -Dremote.page.url} names it. */
+    /** The live page this example opens by default. */
     static final String LIVE_PAGE = "https://www.selenium.dev/selenium/web/web-form.html";
 
     private RemoteWebDriver driver;
@@ -104,16 +107,19 @@ class RemoteBrowserDesiredCapabilitiesTest {
     }
 
     /**
-     * The page to open. By default the repo's own copy ({@code src/test/resources/site/web-form.html}),
-     * sent to the Grid browser as a {@code data:} URL: the browser runs in another container or machine,
-     * so it cannot reach a server on this JVM's 127.0.0.1, and CI must not depend on a live site.
-     * {@code -Dremote.page.url=...} or {@code REMOTE_PAGE_URL} opens a real URL instead, for example
-     * {@link #LIVE_PAGE}.
+     * The page to open: {@code -Dremote.page.url=...} (or {@code REMOTE_PAGE_URL}) if set, else
+     * {@link #LIVE_PAGE}. With {@code -Dpractice.site=local} it is the repo's own copy
+     * ({@code src/test/resources/site/web-form.html}), sent to the Grid browser as a {@code data:} URL:
+     * the browser runs in another container or machine, so it cannot reach a server on this JVM's
+     * 127.0.0.1.
      */
     private static String page() throws IOException {
         String url = setting("remote.page.url", "REMOTE_PAGE_URL");
         if (!url.isBlank()) {
             return url;
+        }
+        if (!"local".equalsIgnoreCase(setting("practice.site", "PRACTICE_SITE", "live"))) {
+            return LIVE_PAGE;
         }
         try (InputStream html = RemoteBrowserDesiredCapabilitiesTest.class.getResourceAsStream("/site/web-form.html")) {
             if (html == null) {

@@ -2,46 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Login</title>
+  <title>The Internet</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Login</h1>
-  <p>Use <b>student</b> and <b>Password123</b>.</p>
-  <form id="login" novalidate>
-    <label for="username">Username</label>
-    <input id="username" name="username" autocomplete="off">
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="off">
-    <button id="submit" type="submit" data-testid="login-button">Log in</button>
-  </form>
-  <div id="flash" class="flash" role="alert" hidden></div>
-  <button id="logout" type="button" hidden>Log out</button>
+  <!-- Local copy of https://the-internet.herokuapp.com/login, used with -Dpractice.site=local.
+       Same ids, button, Logout link and messages as the live page (Dec 2026); the live page loads
+       a new page after Login and Logout, this copy changes the same page. The user name and
+       password are the demo values the live page prints for everyone. -->
+  <div id="flash-messages"></div>
+  <div class="example">
+    <h2>Login Page</h2>
+    <h4 class="subheader">Enter <em>tomsmith</em> for the username and <em>SuperSecretPassword!</em> for the password.</h4>
+    <form name="login" id="login" novalidate>
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" autocomplete="off">
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" autocomplete="off">
+      <button class="radius" type="submit"><i> Login</i></button>
+    </form>
+    <div id="secure" hidden>
+      <h2>Secure Area</h2>
+      <a class="button secondary radius" href="/logout"><i> Logout</i></a>
+    </div>
+  </div>
   <script>
     const form = document.getElementById('login');
-    const flash = document.getElementById('flash');
-    const logout = document.getElementById('logout');
+    const secure = document.getElementById('secure');
+    const messages = document.getElementById('flash-messages');
     function show(kind, text) {
+      messages.innerHTML = '';
+      const flash = document.createElement('div');
+      flash.id = 'flash';
       flash.className = 'flash ' + kind;
-      flash.textContent = text;
-      flash.hidden = false;
+      flash.append(text + ' ');
+      const close = document.createElement('a');
+      close.className = 'close';
+      close.href = '#';
+      close.textContent = '×';
+      flash.append(close);
+      messages.append(flash);
     }
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      const user = document.getElementById('username').value.trim();
+      const user = document.getElementById('username').value;
       const pass = document.getElementById('password').value;
-      if (user === '') { show('error', 'Username is required'); return; }
-      if (user !== 'student') { show('error', 'Your username is invalid!'); return; }
-      if (pass !== 'Password123') { show('error', 'Your password is invalid!'); return; }
+      if (user !== 'tomsmith') { show('error', 'Your username is invalid!'); return; }
+      if (pass !== 'SuperSecretPassword!') { show('error', 'Your password is invalid!'); return; }
       form.hidden = true;
-      logout.hidden = false;
-      show('success', 'You are logged in as student');
+      secure.hidden = false;
+      show('success', 'You logged into a secure area!');
     });
-    logout.addEventListener('click', () => {
+    secure.querySelector('a').addEventListener('click', (event) => {
+      event.preventDefault();
       form.reset();
+      secure.hidden = true;
       form.hidden = false;
-      logout.hidden = true;
-      show('success', 'You logged out');
+      show('success', 'You logged out of the secure area!');
     });
   </script>
 </body>

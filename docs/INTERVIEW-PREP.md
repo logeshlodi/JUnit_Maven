@@ -179,7 +179,9 @@ extensions (driver, reporting, test data) that classes opt into with one annotat
   [`support/Browser`]
 - *Why did `System.setProperty("webdriver.chrome.driver", ...)` disappear?* Selenium Manager (4.6+) finds or
   downloads the driver.
-- *Why a local practice site?* Public demo sites go offline, change or block bots; tests must be repeatable.
+- *Why a local practice site as well as the live one?* Public demo sites go offline, change or block bots, so the
+  pull-request gate must be repeatable; a separate live job still proves the tests work on the real pages.
+  [`support/PracticeSite`, `-Dpractice.site=local`]
 
 **Advanced**
 - *How do you run the same tests locally and on a Grid or cloud?* `RemoteWebDriver` with browser options and a

@@ -12,27 +12,61 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 /**
- * Serves the pages in src/test/resources/site on {@code http://127.0.0.1:<free port>/}.
+ * Where the browser tests find their pages: the live practice site (default) or the local copies
+ * in src/test/resources/site.
  *
- * <p>Why a local site: public demo sites go offline, change their HTML, add bot checks or rate
- * limits, and need the internet. A site that ships with the tests behaves the same on every
- * laptop and CI run. It uses the JDK's built-in HTTP server, so there is no extra dependency.
+ * <p>Dec 2026: the browser tests used to open only the local copies, so they never showed whether
+ * the lessons still work on a real site. Now {@link #url(String)} returns the live page each copy
+ * stands in for (see {@link #LIVE}), and {@code -Dpractice.site=local} (or the
+ * {@code PRACTICE_SITE=local} environment variable) serves the copies instead, on
+ * {@code http://127.0.0.1:<free port>/}. The copies follow the live pages' ids and texts, so the
+ * page objects and the expected messages are the same in both modes.
+ *
+ * <p>Why keep a local copy at all: public demo sites go offline, change their HTML, add bot checks
+ * or rate limits, and need the internet. The fast CI jobs and offline laptops use the copies; a
+ * separate CI job runs the same tests on the live pages. The local server is the JDK's built-in
+ * HTTP server, so there is no extra dependency.
  */
 public final class PracticeSite implements AutoCloseable {
+
+    /** The live page behind each local copy. */
+    static final Map<String, String> LIVE = Map.of(
+            "login.html", "https://the-internet.herokuapp.com/login",
+            "dynamic-loading.html", "https://the-internet.herokuapp.com/dynamic_loading/2",
+            "web-form.html", "https://www.selenium.dev/selenium/web/web-form.html",
+            "index.html", "https://the-internet.herokuapp.com/");
 
     private static final Map<String, String> TYPES = Map.of(
             "html", "text/html; charset=utf-8",
             "css", "text/css; charset=utf-8",
             "js", "text/javascript; charset=utf-8");
 
+    /** {@code null} in live mode: nothing is served locally then. */
     private final HttpServer server;
 
     private PracticeSite(HttpServer server) {
         this.server = server;
     }
 
-    /** Starts the server on a free port (port 0 lets the OS choose, so runs never clash). */
+    /** {@code true} unless {@code practice.site} / {@code PRACTICE_SITE} says {@code local}. */
+    public static boolean isLive() {
+        String mode = Browser.setting("practice.site", "PRACTICE_SITE", "live");
+        return switch (mode.toLowerCase(java.util.Locale.ROOT)) {
+            case "live" -> true;
+            case "local" -> false;
+            default -> throw new IllegalArgumentException(
+                    "Unknown practice.site '" + mode + "'. Use live or local.");
+        };
+    }
+
+    /**
+     * Live mode: no server. Local mode: starts the server on a free port (port 0 lets the OS
+     * choose, so runs never clash).
+     */
     public static PracticeSite start() {
+        if (isLive()) {
+            return new PracticeSite(null);
+        }
         try {
             HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
             server.createContext("/", PracticeSite::serve);
@@ -44,14 +78,23 @@ public final class PracticeSite implements AutoCloseable {
         }
     }
 
-    /** Full URL of a page, for example {@code url("login.html")}. */
+    /** Full URL of a page, for example {@code url("login.html")}: the live page, or the local copy. */
     public String url(String page) {
+        if (server == null) {
+            String live = LIVE.get(page);
+            if (live == null) {
+                throw new IllegalArgumentException("No live page is known for '" + page + "'; add it to PracticeSite.LIVE");
+            }
+            return live;
+        }
         return "http://127.0.0.1:" + server.getAddress().getPort() + "/" + page;
     }
 
     @Override
     public void close() {
-        server.stop(0);
+        if (server != null) {
+            server.stop(0);
+        }
     }
 
     private static void serve(HttpExchange exchange) throws IOException {

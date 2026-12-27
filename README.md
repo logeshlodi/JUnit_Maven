@@ -59,9 +59,13 @@ JUnit_Maven/
             └── site/                        practice pages for the browser tests
 ```
 
-Browser tests use pages in `src/test/resources/site`, served by the JDK's own HTTP server on a free local
-port. Public demo sites go offline, change their HTML or block bots; a site that ships with the tests
-behaves the same everywhere. Only topic 18 talks to the internet (Selenium's own test page, from the Grid).
+Browser tests open live practice pages by default: the login and dynamic-loading pages of
+[the-internet.herokuapp.com](https://the-internet.herokuapp.com/) (topic 17) and Selenium's own
+[web form](https://www.selenium.dev/selenium/web/web-form.html) (topic 18). `src/test/resources/site` holds
+local copies that follow those pages (same ids and messages); `-Dpractice.site=local` serves them with the
+JDK's own HTTP server on a free local port, for offline work. Public demo sites go offline, change their HTML
+or block bots, so CI's fast jobs use the copies and a separate `browser tests on live sites` job runs every
+browser test on the live pages.
 
 ## Learning roadmap
 
@@ -104,6 +108,7 @@ All commands run in the `JUnit_Maven` folder. On Windows use `mvnw.cmd` instead 
 | --- | --- |
 | Everything, with coverage | `./mvnw verify` |
 | Everything except browser and Grid tests | `./mvnw verify -Pno-browser` |
+| Everything offline (local copies of the pages) | `./mvnw verify -Dpractice.site=local` |
 | One class | `./mvnw test -Dtest=CalculatorTest` |
 | One method | `./mvnw test -Dtest=CalculatorTest#addsTwoNumbers` |
 | One topic | `./mvnw test -Dtest='com.lodi.junit.t07_parameterized.**'` |
@@ -129,6 +134,7 @@ All commands run in the `JUnit_Maven` folder. On Windows use `mvnw.cmd` instead 
 | --- | --- | --- | --- |
 | Browser (chrome, firefox, edge) | `-Dbrowser=` | `BROWSER` | `chrome` |
 | Headless | `-Dheadless=` | `HEADLESS` | `true` |
+| Practice pages (live, local) | `-Dpractice.site=` | `PRACTICE_SITE` | `live` |
 | Selenium Grid address | `-Dselenium.remote.url=` | `SELENIUM_REMOTE_URL` | none: Grid tests are skipped |
 | JUnit Platform settings | `-Djunit.jupiter...` | | `src/test/resources/junit-platform.properties` |
 
