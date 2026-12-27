@@ -43,15 +43,15 @@ JUnit_Maven/
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           local Selenium Grid (topic 18)
 └── src
-    ├── main/java/com/lodi/junit
-    │   ├── App.java             the first class under test
+    ├── main/java/io/github/logeshlodi/junit5
+    │   ├── Greeter.java         the first class under test
     │   └── domain/              Calculator, PasswordPolicy, Item, ShoppingCart, TaxRateProvider
     └── test
-        ├── java/com/lodi/junit
-        │   ├── t01_basics … t16_mocking     one package per topic
-        │   ├── t17_selenium/                tests, pages/ (page objects), support/ (extension, browsers, site)
-        │   ├── t18_remote_grid/             RemoteWebDriver on a Grid
-        │   └── t19_junit4_migration/        JUnit 4 versions, run on the Vintage engine
+        ├── java/io/github/logeshlodi/junit5
+        │   ├── lesson01_basics … lesson16_mocking   one package per topic
+        │   ├── lesson17_selenium/                   tests, pages/ (page objects), support/ (extension, browsers, site)
+        │   ├── lesson18_remote_grid/                RemoteWebDriver on a Grid
+        │   └── lesson19_junit4_migration/           JUnit 4 versions, run on the Vintage engine
         └── resources
             ├── junit-platform.properties    parallel, timeout and temp dir settings
             ├── simplelogger.properties      log format
@@ -71,28 +71,28 @@ browser test on the live pages.
 
 | # | Topic | Start with |
 | --- | --- | --- |
-| 1 | Basics: Arrange-Act-Assert, naming, running one test | `t01_basics/CalculatorTest` |
-| 2 | Assertions: Jupiter, AssertJ, soft assertions | `t02_assertions` |
-| 3 | Lifecycle and test instances | `t03_lifecycle/LifecycleTest`, `LoginTests` (second approach) |
-| 4 | Display names | `t04_display_names` |
-| 5 | Conditions and assumptions | `t05_conditions` |
-| 6 | Tags and filtering | `t06_tags/TaggedTest` |
-| 7 | Parameterized (data-driven) tests | `t07_parameterized` |
-| 8 | Nested tests | `t08_nested/ShoppingCartTest` |
-| 9 | Repeated tests | `t09_repeated` |
-| 10 | Dynamic tests | `t10_dynamic` |
-| 11 | Timeouts | `t11_timeouts` |
-| 12 | Test order | `t12_order` |
-| 13 | Extensions | `t13_extensions/ExtensionsTest` |
-| 14 | Parallel execution | `t14_parallel` |
-| 15 | Suites | `t15_suites/SmokeSuite` |
-| 16 | Mocking with Mockito | `t16_mocking` |
-| 17 | Selenium with JUnit | `t17_selenium/LoginTest` |
-| 18 | Remote execution on a Grid | `t18_remote_grid`, `RemoteBrowserDesiredCapabilitiesTest` (one shared session) |
-| 19 | JUnit 4 and migrating | `t19_junit4_migration` |
+| 1 | Basics: Arrange-Act-Assert, naming, running one test | `lesson01_basics/CalculatorTest` |
+| 2 | Assertions: Jupiter, AssertJ, soft assertions | `lesson02_assertions` |
+| 3 | Lifecycle and test instances | `lesson03_lifecycle/LifecycleTest`, `LoginLifecycleTest` (second approach) |
+| 4 | Display names | `lesson04_display_names` |
+| 5 | Conditions and assumptions | `lesson05_conditions` |
+| 6 | Tags and filtering | `lesson06_tags/TaggedTest` |
+| 7 | Parameterized (data-driven) tests | `lesson07_parameterized` |
+| 8 | Nested tests | `lesson08_nested/ShoppingCartTest` |
+| 9 | Repeated tests | `lesson09_repeated` |
+| 10 | Dynamic tests | `lesson10_dynamic` |
+| 11 | Timeouts | `lesson11_timeouts` |
+| 12 | Test order | `lesson12_order` |
+| 13 | Extensions | `lesson13_extensions/ExtensionsTest` |
+| 14 | Parallel execution | `lesson14_parallel` |
+| 15 | Suites | `lesson15_suites/SmokeSuite` |
+| 16 | Mocking with Mockito | `lesson16_mocking` |
+| 17 | Selenium with JUnit | `lesson17_selenium/LoginTest` |
+| 18 | Remote execution on a Grid | `lesson18_remote_grid`, `RemoteBrowserDesiredCapabilitiesTest` (one shared session) |
+| 19 | JUnit 4 and migrating | `lesson19_junit4_migration` |
 
-Details, the JUnit 4 to Jupiter table and what to learn next: [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md).
-More ways to do topics 3 and 18, from the earlier laptop examples: [docs/LAPTOP-EXAMPLES.md](docs/LAPTOP-EXAMPLES.md).
+Details, the JUnit 4 to Jupiter table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
+More ways to do topics 3 and 18, from the earlier laptop examples: [docs/laptop-files.md](docs/laptop-files.md).
 
 ## Prerequisites
 
@@ -111,7 +111,7 @@ All commands run in the `JUnit_Maven` folder. On Windows use `mvnw.cmd` instead 
 | Everything offline (local copies of the pages) | `./mvnw verify -Dpractice.site=local` |
 | One class | `./mvnw test -Dtest=CalculatorTest` |
 | One method | `./mvnw test -Dtest=CalculatorTest#addsTwoNumbers` |
-| One topic | `./mvnw test -Dtest='com.lodi.junit.t07_parameterized.**'` |
+| One topic | `./mvnw test -Dtest='io.github.logeshlodi.junit5.lesson07_parameterized.**'` |
 | Smoke tests only | `./mvnw test -Psmoke` or `-Dgroups=smoke` |
 | Tag expressions | `./mvnw test -Dgroups="regression & !slow"` |
 | A suite | `./mvnw test -Dtest=SmokeSuite` |
@@ -149,7 +149,7 @@ No passwords or keys live in the code; a cloud Grid's key belongs in its URL in 
   Preferences > Java > Installed JREs. Right-click a class > Run As > JUnit Test.
 - **VS Code**: install the "Extension Pack for Java", open the `JUnit_Maven` folder, and use the Testing view.
 
-More, including common errors: [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 
 ## CI/CD
 
@@ -172,14 +172,14 @@ Dependabot proposes Maven and GitHub Actions updates weekly, grouped (JUnit, Sel
 
 ## Interview preparation
 
-[docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) has beginner, intermediate and advanced questions,
+[docs/interview-prep.md](docs/interview-prep.md) has beginner, intermediate and advanced questions,
 enterprise scenarios, common mistakes and trade-offs for every topic, each linked to the code that answers it.
-[docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md) explains why enterprises use each approach and when not to.
+[docs/enterprise-notes.md](docs/enterprise-notes.md) explains why enterprises use each approach and when not to.
 
 ## Modernization
 
 This repository started in 2021 as a Maven quickstart with one JUnit 4 test and a CrossBrowserTesting
-example. [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md) is the validation report: scores,
+example. [docs/modernization-report.md](docs/modernization-report.md) is the validation report: scores,
 file-by-file changes, dependencies, compatibility, risks and future work. [CHANGELOG.md](CHANGELOG.md) lists the changes.
 
 ## Future enhancements
