@@ -1,6 +1,7 @@
 package com.lodi.junit.t17_selenium.support;
 
 import java.util.Locale;
+import java.util.Map;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -27,6 +28,7 @@ public enum Browser {
                 options.addArguments("--headless=new");
             }
             options.addArguments("--window-size=1280,900");
+            options.setExperimentalOption("prefs", NO_PASSWORD_MANAGER);
             return new ChromeDriver(options);
         }
     },
@@ -49,9 +51,20 @@ public enum Browser {
                 options.addArguments("--headless=new");
             }
             options.addArguments("--window-size=1280,900");
+            options.setExperimentalOption("prefs", NO_PASSWORD_MANAGER);
             return new EdgeDriver(options);
         }
     };
+
+    /**
+     * Dec 2026: the login test now runs on the live the-internet.herokuapp.com page, whose demo
+     * password is public. After such a login Chrome and Edge open their own "Change your password"
+     * dialog, which can take the next click (Logout). The test browser does not save passwords.
+     */
+    private static final Map<String, Object> NO_PASSWORD_MANAGER = Map.of(
+            "credentials_enable_service", false,
+            "profile.password_manager_enabled", false,
+            "profile.password_manager_leak_detection", false);
 
     abstract WebDriver start(boolean headless);
 

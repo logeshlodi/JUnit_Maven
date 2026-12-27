@@ -58,7 +58,8 @@ docker compose down
 ```
 
 Watch the sessions at http://localhost:4444/ui. The ui tests (topic 17) run a local browser because
-the Grid containers cannot see the practice site on your machine's loopback address.
+the Grid containers cannot see the local practice site (`-Dpractice.site=local`) on your machine's
+loopback address.
 
 ## Troubleshooting
 

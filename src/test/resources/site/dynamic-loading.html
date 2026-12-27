@@ -2,22 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Dynamic loading</title>
+  <title>The Internet</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Dynamic loading</h1>
-  <p>The text appears about one second after you press Start, like data from a slow API.</p>
-  <button id="start" type="button">Start</button>
-  <p id="loading" hidden>Loading...</p>
-  <h2 id="finish" hidden>Hello World!</h2>
+  <!-- Local copy of https://the-internet.herokuapp.com/dynamic_loading/2, used with
+       -Dpractice.site=local (Dec 2026): "Hello World!" is not in the page at first; it is added
+       five seconds after Start, like data from a slow API. -->
+  <div class="example">
+    <h3>Dynamically Loaded Page Elements</h3>
+    <h4>Example 2: Element rendered after the fact</h4>
+    <div id="start"><button type="button">Start</button></div>
+  </div>
   <script>
-    document.getElementById('start').addEventListener('click', () => {
-      document.getElementById('loading').hidden = false;
+    document.querySelector('#start button').addEventListener('click', () => {
+      const start = document.getElementById('start');
+      start.hidden = true;
+      const loading = document.createElement('div');
+      loading.id = 'loading';
+      loading.textContent = 'Loading...';
+      start.before(loading);
       setTimeout(() => {
-        document.getElementById('loading').hidden = true;
-        document.getElementById('finish').hidden = false;
-      }, 1000);
+        loading.hidden = true;
+        const finish = document.createElement('div');
+        finish.id = 'finish';
+        finish.innerHTML = '<h4>Hello World!</h4>';
+        loading.before(finish);
+      }, 5000);
     });
   </script>
 </body>

@@ -1,5 +1,19 @@
 # Changelog
 
+## Browser tests on their live sites (December 2026)
+
+- The topic 17 browser tests opened only made-up local pages, so no run showed that they work on a real
+  site. They now open the live the-internet.herokuapp.com pages by default: `LoginTest` the login page
+  (demo login `tomsmith`, the page's own messages), `DynamicLoadingTest` `dynamic_loading/2` (five-second wait).
+- `RemoteBrowserDesiredCapabilitiesTest` opens the live selenium.dev web form by default again.
+- `-Dpractice.site=local` (or `PRACTICE_SITE=local`) uses the local copies, which now follow the live pages'
+  ids and messages; CI's `verify`, `cross-browser` and `remote` jobs use them.
+- New CI job `browser tests on live sites`: every browser test (topics 17 and 18, the JUnit 4 Grid test too)
+  on its live page, failing if any is skipped; on pull requests, manual runs, pushes and Mondays, not blocking
+  pushes or the weekly run. It replaces the remote job's non-blocking live step.
+- Chrome and Edge start with the password manager off: after a login with the public demo password they
+  open a "Change your password" dialog that can take the next click.
+
 ## Laptop examples brought in (December 2026)
 
 - `t03_lifecycle/LoginTests`: the lifecycle as a UI suite (DB connection per class, browser per test), from the

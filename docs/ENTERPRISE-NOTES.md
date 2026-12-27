@@ -12,7 +12,7 @@ Why each approach in this repository is used in large teams, when not to use it,
 | Opt-in parallel execution | Long UI and API suites | Tests with shared state not yet removed | Shorter pipelines | Flakiness if isolation is incomplete |
 | Mockito | Isolating services, clocks, external APIs | Value objects, the class under test | Fast, deterministic unit tests | Over-mocking hides integration bugs |
 | Page Object Model | UI suites with hundreds of tests | One-page throwaway scripts | Locator changes in one place | More classes; risk of "god" page objects |
-| Local practice site / test doubles | Stable CI without third-party sites | When the real system is the thing under test | No outages, no bot checks | Must be kept realistic |
+| Local practice site / test doubles | Stable CI without third-party sites | When the real system is the thing under test | No outages, no bot checks | Must be kept realistic: here the copies follow the live pages, and a live job runs the same tests there |
 | RemoteWebDriver + config | Same tests on laptop, Grid, cloud | Tests that need local browser features | Scales out, cross-browser | Network latency, Grid upkeep or vendor cost |
 
 ## Scalability
