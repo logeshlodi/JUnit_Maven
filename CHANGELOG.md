@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Topics 20 to 22 (December 2026)
+- Topic 20, `lesson20_parameterized_classes`: `@ParameterizedClass` with constructor injection (cart totals per
+  country) and with `@Parameter` fields, a `TypedArgumentConverter` for money text, and the
+  `@Before/AfterParameterizedClassInvocation` lifecycle methods.
+- Topic 21, `lesson21_custom_conditions_templates`: an `@EnabledOnTestEnvironment` annotation backed by an
+  `ExecutionCondition` that reads `test.env`, and a `TestTemplateInvocationContextProvider` that runs a test once
+  per card network, with a Luhn check.
+- Topic 22, `lesson22_launcher_api`: a programmatic runner on the Launcher API with a `TestExecutionListener`,
+  tag filters and configuration parameters, and Engine Test Kit tests for the topic 21 condition.
+- New test-scoped dependencies through the JUnit BOM: `junit-platform-launcher`, `junit-platform-testkit`.
+- README, roadmap (stage 5) and interview prep (section 11) cover the new topics.
+
 ### Shared naming convention
 - Package `com.lodi.junit` to `io.github.logeshlodi.junit5`; topic packages `tNN_topic` to `lessonNN_topic`
   (for example `t07_parameterized` to `lesson07_parameterized`); `domain`, `pages` and `support` keep their names

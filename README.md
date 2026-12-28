@@ -7,8 +7,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A learning repository for **JUnit** (JUnit Jupiter, the JUnit 6 programming model) built with **Maven**.
-It walks through **19 numbered topics**, from Arrange-Act-Assert to extensions, parallel runs, Mockito,
-Selenium page objects and a Selenium Grid, and ends with how to move a JUnit 4 suite to Jupiter.
+It walks through **22 numbered topics**, from Arrange-Act-Assert to extensions, parallel runs, Mockito,
+Selenium page objects and a Selenium Grid, how to move a JUnit 4 suite to Jupiter, and then parameterized
+classes, your own conditions and test templates, and running tests from code with the Launcher API.
 Every example is a test that runs, so `./mvnw verify` proves the whole guide still works.
 
 ## Learning objectives
@@ -20,6 +21,7 @@ Every example is a test that runs, so `./mvnw verify` proves the whole guide sti
 - Run tests in parallel safely, and isolate dependencies with Mockito.
 - Build maintainable browser tests: page objects, explicit waits, screenshots on failure, any browser, local or on a Grid.
 - Migrate JUnit 4 tests, and answer the JUnit questions asked in QA and SDET interviews.
+- Go further: parameterized classes, your own `ExecutionCondition` and test templates, the Launcher API and the Engine Test Kit.
 
 ## Technology stack
 
@@ -29,6 +31,7 @@ Every example is a test that runs, so `./mvnw verify` proves the whole guide sti
 | Maven | 3.10.3 via `./mvnw` | the wrapper downloads it; no Maven install needed |
 | JUnit | 6.1.3 (Jupiter, Platform, Suite) | through the `junit-bom` |
 | JUnit Vintage | 6.1.3 | runs the JUnit 4 examples in topic 19 (deprecated: for migrations only) |
+| JUnit Platform Launcher, Test Kit | 6.1.3 | run tests from code and test your own extensions (topic 22) |
 | AssertJ | 3.27.7 | fluent and soft assertions |
 | Mockito | 5.25.0 | mocks in topic 16 |
 | Selenium | 4.55.0 | browser tests; Selenium Manager finds the drivers |
@@ -51,7 +54,10 @@ learn-junit5/
         │   ├── lesson01_basics … lesson16_mocking   one package per topic
         │   ├── lesson17_selenium/                   tests, pages/ (page objects), support/ (extension, browsers, site)
         │   ├── lesson18_remote_grid/                RemoteWebDriver on a Grid
-        │   └── lesson19_junit4_migration/           JUnit 4 versions, run on the Vintage engine
+        │   ├── lesson19_junit4_migration/           JUnit 4 versions, run on the Vintage engine
+        │   ├── lesson20_parameterized_classes/      @ParameterizedClass, @Parameter fields, a custom converter
+        │   ├── lesson21_custom_conditions_templates/ your own ExecutionCondition and @TestTemplate provider
+        │   └── lesson22_launcher_api/               Launcher API, a TestExecutionListener, the Engine Test Kit
         └── resources
             ├── junit-platform.properties    parallel, timeout and temp dir settings
             ├── simplelogger.properties      log format
@@ -90,9 +96,17 @@ browser test on the live pages.
 | 17 | Selenium with JUnit | `lesson17_selenium/LoginTest` |
 | 18 | Remote execution on a Grid | `lesson18_remote_grid`, `RemoteBrowserDesiredCapabilitiesTest` (one shared session) |
 | 19 | JUnit 4 and migrating | `lesson19_junit4_migration` |
+| 20 | Parameterized classes and argument converters | `lesson20_parameterized_classes/CountryTaxClassTest` |
+| 21 | Your own conditions and test templates | `lesson21_custom_conditions_templates/CardNetworkTemplateTest` |
+| 22 | Running tests from code: Launcher API and Engine Test Kit | `lesson22_launcher_api/LauncherApiTest` |
 
 Details, the JUnit 4 to Jupiter table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways to do topics 3 and 18, from the earlier laptop examples: [docs/laptop-files.md](docs/laptop-files.md).
+
+Topics 20 to 22 were picked after reading two bookmarked tutorials,
+[marcobehlerjetbrains/junit5-tutorial](https://github.com/marcobehlerjetbrains/junit5-tutorial) and
+[howtoprogram/junit5-examples](https://github.com/howtoprogram/junit5-examples). The code here is written
+fresh for this repository's own domain classes; nothing is copied from them.
 
 ## Prerequisites
 
