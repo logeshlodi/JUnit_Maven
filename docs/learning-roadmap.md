@@ -45,6 +45,14 @@ the failure message, then answer the topic's questions in [interview-prep.md](in
 | 18 | Remote Grid | `lesson18_remote_grid` (incl. `RemoteBrowserDesiredCapabilitiesTest`, [more ways](laptop-files.md)), `docker-compose.yml` | run the same tests on a Grid or a cloud provider |
 | 19 | JUnit 4 migration | `lesson19_junit4_migration` | read JUnit 4 code and move it to Jupiter |
 
+## Stage 5: inside the framework (day 6)
+
+| # | Topic | Classes | You can now... |
+| --- | --- | --- | --- |
+| 20 | Parameterized classes | `lesson20_parameterized_classes/CountryTaxClassTest`, `MoneyFieldInjectionTest`, `MoneyConverter` | run a whole class per data row, inject through the constructor or `@Parameter` fields, convert text to your own types |
+| 21 | Conditions and templates | `lesson21_custom_conditions_templates/EnabledOnTestEnvironment`, `TestEnvironmentCondition`, `CardNetworkContexts` | give a team rule its own annotation, and run one test per context with its own name and parameters |
+| 22 | Launcher API | `lesson22_launcher_api/ProgrammaticRunner`, `ResultCollector`, `EngineTestKitTest` | start JUnit from code, listen to every result, and test an extension with the Engine Test Kit |
+
 ## JUnit 4 to JUnit Jupiter
 
 | JUnit 4 | JUnit Jupiter (5 and 6) | Example here |

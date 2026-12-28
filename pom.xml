@@ -88,6 +88,18 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Topic 22: run tests from code (Launcher API) and test your own extensions (Engine Test Kit). -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-testkit</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Topic 16: mocks. mockito-junit-jupiter brings MockitoExtension. -->
         <dependency>
             <groupId>org.mockito</groupId>

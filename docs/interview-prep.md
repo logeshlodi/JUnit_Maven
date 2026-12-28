@@ -217,6 +217,26 @@ screenshots that show personal data.
 
 ---
 
+## 11. Parameterized classes, conditions, templates and the Launcher (topics 20 to 22)
+
+- *`@ParameterizedTest` or `@ParameterizedClass`?* The first repeats one method per argument set; the second
+  repeats every test of the class, which suits a set of checks that share inputs (one block per country or role).
+- *How does a class get its arguments?* Through the constructor (or record components), or through
+  `@Parameter(index)` fields. `@BeforeParameterizedClassInvocation` runs once per argument set.
+- *When do you write an `ArgumentConverter`?* When the text in a source is not a type JUnit converts by itself
+  (numbers, enums, dates, anything with `valueOf(String)` or a one-`String` constructor). `TypedArgumentConverter`
+  checks the types for you.
+- *How do you write your own `@EnabledIf…`?* Implement `ExecutionCondition`, read the annotation with
+  `AnnotationSupport.findAnnotation`, and put `@ExtendWith` on your annotation so tests only need the annotation.
+- *What is a test template?* A `@TestTemplate` method runs once per `TestTemplateInvocationContext` that a provider
+  returns; each context has its own display name and extensions. Parameterized and repeated tests are built on it.
+- *How do IDEs and Maven start JUnit?* Through the Launcher API: a discovery request (selectors, filters,
+  configuration parameters), a test plan, then execution with `TestExecutionListener`s. Reporters are listeners.
+- *How do you test an extension you wrote?* With the Engine Test Kit: run one engine on a class in memory and
+  assert on its events (started, skipped with a reason, succeeded, failed).
+
+---
+
 ## JUnit vs TestNG (frequently asked)
 
 | | JUnit Jupiter | TestNG |
