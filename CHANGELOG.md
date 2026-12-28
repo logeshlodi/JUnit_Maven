@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Topics 23 and 24 (December 2026)
+- Topic 23, `lesson23_web_controls`: 19 browser test classes, one per common web control (text fields,
+  drop-downs, check boxes, radios, alerts, modals, frames, windows, shadow DOM, mouse actions, slider,
+  keyboard, scrolling, upload and download, date picker, tables, dynamic elements, basic auth, cookies,
+  storage, broken links and images, screenshots, tooltips, geolocation). Live practice pages by default;
+  `PracticeSite.page(live, local)` serves the local copies, and asks for the basic-auth demo login.
+  The live-sites CI job runs them.
+- Topic 24, `lesson24_extension_points`: class callbacks, `TestInstancePostProcessor`,
+  `InvocationInterceptor`, `TestExecutionExceptionHandler` and `@Isolated`.
+
 ### Topics 20 to 22 (December 2026)
 - Topic 20, `lesson20_parameterized_classes`: `@ParameterizedClass` with constructor injection (cart totals per
   country) and with `@Parameter` fields, a `TypedArgumentConverter` for money text, and the

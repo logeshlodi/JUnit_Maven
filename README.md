@@ -57,7 +57,9 @@ learn-junit5/
         │   ├── lesson19_junit4_migration/           JUnit 4 versions, run on the Vintage engine
         │   ├── lesson20_parameterized_classes/      @ParameterizedClass, @Parameter fields, a custom converter
         │   ├── lesson21_custom_conditions_templates/ your own ExecutionCondition and @TestTemplate provider
-        │   └── lesson22_launcher_api/               Launcher API, a TestExecutionListener, the Engine Test Kit
+        │   ├── lesson22_launcher_api/               Launcher API, a TestExecutionListener, the Engine Test Kit
+        │   ├── lesson23_web_controls/               one browser test per common web control (live pages, local copies)
+        │   └── lesson24_extension_points/           more extension points: interceptors, exception handlers, @Isolated
         └── resources
             ├── junit-platform.properties    parallel, timeout and temp dir settings
             ├── simplelogger.properties      log format
@@ -99,9 +101,18 @@ browser test on the live pages.
 | 20 | Parameterized classes and argument converters | `lesson20_parameterized_classes/CountryTaxClassTest` |
 | 21 | Your own conditions and test templates | `lesson21_custom_conditions_templates/CardNetworkTemplateTest` |
 | 22 | Running tests from code: Launcher API and Engine Test Kit | `lesson22_launcher_api/LauncherApiTest` |
+| 23 | Every common web control: text fields, drop-downs (single, multi, custom), check boxes, radios, alerts, modals, frames, windows, shadow DOM, mouse actions, slider, keyboard, scrolling, upload and download, date picker, static and paginated tables, dynamic elements, basic auth, cookies and storage, broken links and images, screenshots, tooltips, geolocation | `lesson23_web_controls` (live practice pages; `-Dpractice.site=local` for the copies) |
+| 24 | More extension points: class callbacks, `TestInstancePostProcessor`, `InvocationInterceptor`, `TestExecutionExceptionHandler`, `@Isolated` | `lesson24_extension_points/ExtensionPointsTest` |
 
 Details, the JUnit 4 to Jupiter table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways to do topics 3 and 18, from the earlier laptop examples: [docs/laptop-files.md](docs/laptop-files.md).
+
+Topic 23 (added Dec 2026) uses these live practice pages, each with a local copy in
+`src/test/resources/site/<site>/`: the-internet.herokuapp.com (alerts, modal, nested frames, windows,
+tables, hovers, context menu, slider, key presses, infinite scroll, dynamic controls, basic auth with
+its printed demo login `admin` / `admin`, status codes, broken images, geolocation), Selenium's own test
+pages on selenium.dev (web form, form page, iframes, mouse interaction, shadow root, upload, downloads),
+jQuery UI's selectmenu, tooltip and date picker demos, and LetCode's advanced table.
 
 Topics 20 to 22 were picked after reading two bookmarked tutorials,
 [marcobehlerjetbrains/junit5-tutorial](https://github.com/marcobehlerjetbrains/junit5-tutorial) and

@@ -26,6 +26,11 @@ import com.sun.net.httpserver.HttpServer;
  * or rate limits, and need the internet. The fast CI jobs and offline laptops use the copies; a
  * separate CI job runs the same tests on the live pages. The local server is the JDK's built-in
  * HTTP server, so there is no extra dependency.
+ *
+ * <p>Dec 2026, topic 23 (every common web control): {@link #page(String, String)} takes the live
+ * address and the local copy together, the copies sit in one folder per site
+ * ({@code theinternet/}, {@code seleniumdev/}, {@code jqueryui/}, {@code letcode/}), and pages
+ * named {@code basic_auth} ask for the demo login {@code admin} / {@code admin}.
  */
 public final class PracticeSite implements AutoCloseable {
 
@@ -39,7 +44,13 @@ public final class PracticeSite implements AutoCloseable {
     private static final Map<String, String> TYPES = Map.of(
             "html", "text/html; charset=utf-8",
             "css", "text/css; charset=utf-8",
-            "js", "text/javascript; charset=utf-8");
+            "js", "text/javascript; charset=utf-8",
+            "txt", "text/plain; charset=utf-8",
+            "png", "image/png",
+            "jpg", "image/jpeg");
+
+    /** "admin:admin" in Base64: the demo login the-internet.herokuapp.com/basic_auth prints. */
+    private static final String BASIC_AUTH = "Basic YWRtaW46YWRtaW4=";
 
     /** {@code null} in live mode: nothing is served locally then. */
     private final HttpServer server;
@@ -90,6 +101,15 @@ public final class PracticeSite implements AutoCloseable {
         return "http://127.0.0.1:" + server.getAddress().getPort() + "/" + page;
     }
 
+    /**
+     * Topic 23: the live address, or the local copy {@code localCopy} (a path under
+     * src/test/resources/site, for example {@code "theinternet/checkboxes.html"}) in local mode.
+     * Each example names both, so no map entry is needed.
+     */
+    public String page(String liveUrl, String localCopy) {
+        return server == null ? liveUrl : "http://127.0.0.1:" + server.getAddress().getPort() + "/" + localCopy;
+    }
+
     @Override
     public void close() {
         if (server != null) {
@@ -101,6 +121,13 @@ public final class PracticeSite implements AutoCloseable {
         String path = exchange.getRequestURI().getPath();
         if (path.equals("/")) {
             path = "/index.html";
+        }
+        if (path.contains("basic_auth") && !BASIC_AUTH.equals(exchange.getRequestHeaders().getFirst("Authorization"))) {
+            // Topic 23: the copy of the-internet's basic_auth page asks for its demo login, like the live site.
+            exchange.getResponseHeaders().set("WWW-Authenticate", "Basic realm=\"Restricted Area\"");
+            exchange.sendResponseHeaders(401, -1);
+            exchange.close();
+            return;
         }
         try (exchange; InputStream page = path.contains("..") ? null
                 : PracticeSite.class.getResourceAsStream("/site" + path)) {

@@ -138,8 +138,9 @@ jobs:
 
   live-sites:
     # Every browser example against its live page: the topic 17 tests on the-internet.herokuapp.com
-    # (the default, -Dpractice.site=live) and the topic 18 Grid tests, all three of them, on
-    # Selenium's own web form. Public sites change, slow down or go offline, so a failure here does
+    # (the default, -Dpractice.site=live), the topic 23 tests (every common web control) on
+    # the-internet, selenium.dev's test pages, jQuery UI's demos and LetCode, and the topic 18 Grid
+    # tests, all three of them, on Selenium's own web form. Public sites change, slow down or go offline, so a failure here does
     # not block pushes to main or the weekly run; on pull requests and manual runs it shows red.
     name: browser tests on live sites
     runs-on: ubuntu-latest
@@ -169,7 +170,7 @@ jobs:
           echo "Selenium Grid did not become ready" && exit 1
       - name: Run every browser test against its live page
         run: >-
-          ./mvnw -B -ntp test -Dtest='io.github.logeshlodi.junit5.lesson17_selenium.**,RemoteBrowser*'
+          ./mvnw -B -ntp test -Dtest='io.github.logeshlodi.junit5.lesson17_selenium.**,io.github.logeshlodi.junit5.lesson23_web_controls.**,RemoteBrowser*'
           -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true -Dpractice.site=live
       - name: Totals, and fail if a live test was skipped
         if: always()
