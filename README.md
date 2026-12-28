@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A learning repository for **JUnit** (JUnit Jupiter, the JUnit 6 programming model) built with **Maven**.
-It walks through **22 numbered topics**, from Arrange-Act-Assert to extensions, parallel runs, Mockito,
+It walks through **25 numbered topics**, from Arrange-Act-Assert to extensions, parallel runs, Mockito,
 Selenium page objects and a Selenium Grid, how to move a JUnit 4 suite to Jupiter, and then parameterized
 classes, your own conditions and test templates, and running tests from code with the Launcher API.
 Every example is a test that runs, so `./mvnw verify` proves the whole guide still works.
@@ -36,19 +36,20 @@ Every example is a test that runs, so `./mvnw verify` proves the whole guide sti
 | Mockito | 5.25.0 | mocks in topic 16 |
 | Selenium | 4.55.0 | browser tests; Selenium Manager finds the drivers |
 | SLF4J | 2.0.20 | logging from tests and extensions |
+| PIT | 1.31.1 | mutation testing (topic 25) |
 | JaCoCo, Surefire report | 0.8.16, 3.7.0 | coverage and HTML test reports |
 
 ## Architecture
 
 ```
 learn-junit5/
-├── pom.xml                      dependencies, plugins, profiles (smoke, no-browser)
+├── pom.xml                      dependencies, plugins, profiles (smoke, no-browser, mutation)
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           local Selenium Grid (topic 18)
 └── src
     ├── main/java/io/github/logeshlodi/junit5
     │   ├── Greeter.java         the first class under test
-    │   └── domain/              Calculator, PasswordPolicy, Item, ShoppingCart, TaxRateProvider
+    │   └── domain/              Calculator, PasswordPolicy, Item, ShoppingCart, TaxRateProvider, DeliveryFee
     └── test
         ├── java/io/github/logeshlodi/junit5
         │   ├── lesson01_basics … lesson16_mocking   one package per topic
@@ -59,7 +60,8 @@ learn-junit5/
         │   ├── lesson21_custom_conditions_templates/ your own ExecutionCondition and @TestTemplate provider
         │   ├── lesson22_launcher_api/               Launcher API, a TestExecutionListener, the Engine Test Kit
         │   ├── lesson23_web_controls/               one browser test per common web control (live pages, local copies)
-        │   └── lesson24_extension_points/           more extension points: interceptors, exception handlers, @Isolated
+        │   ├── lesson24_extension_points/           more extension points: interceptors, exception handlers, @Isolated
+        │   └── lesson25_mutation_testing/           weak and strong tests for the same class, compared by PIT
         └── resources
             ├── junit-platform.properties    parallel, timeout and temp dir settings
             ├── simplelogger.properties      log format
@@ -103,6 +105,7 @@ browser test on the live pages.
 | 22 | Running tests from code: Launcher API and Engine Test Kit | `lesson22_launcher_api/LauncherApiTest` |
 | 23 | Every common web control: text fields, drop-downs (single, multi, custom), check boxes, radios, alerts, modals, frames, windows, shadow DOM, mouse actions, slider, keyboard, scrolling, upload and download, date picker, static and paginated tables, dynamic elements, basic auth, cookies and storage, broken links and images, screenshots, tooltips, geolocation | `lesson23_web_controls` (live practice pages; `-Dpractice.site=local` for the copies) |
 | 24 | More extension points: class callbacks, `TestInstancePostProcessor`, `InvocationInterceptor`, `TestExecutionExceptionHandler`, `@Isolated` | `lesson24_extension_points/ExtensionPointsTest` |
+| 25 | Mutation testing with PIT: would the tests notice a bug? | `lesson25_mutation_testing/StrongDeliveryFeeTest`, [docs/mutation-testing.md](docs/mutation-testing.md) |
 
 Details, the JUnit 4 to Jupiter table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways to do topics 3 and 18, from the earlier laptop examples: [docs/laptop-files.md](docs/laptop-files.md).
@@ -151,6 +154,7 @@ All commands run in the `learn-junit5` folder. On Windows use `mvnw.cmd` instead
 | Surefire XML and text (CI tools read these) | `./mvnw test` | `target/surefire-reports/` |
 | HTML test report | `./mvnw verify surefire-report:report-only` | `target/reports/surefire.html` |
 | Code coverage | `./mvnw verify` | `target/site/jacoco/index.html` |
+| Mutation testing (topic 25) | `./mvnw test-compile org.pitest:pitest-maven:mutationCoverage -Pmutation` | `target/pit-reports/index.html` |
 | Screenshots of failed browser tests | automatic | `target/screenshots/` |
 
 ## Configuration
@@ -181,6 +185,7 @@ More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-an
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request:
 
 - `verify` on Ubuntu and Windows: every test, browser tests on headless Chrome, coverage and HTML reports uploaded.
+- `mutation testing`: PIT on `DeliveryFee`; fails when a mutant survives.
 - `browser tests`: the ui tests again on Firefox (Ubuntu) and Edge (Windows).
 - `remote tests`: a `selenium/standalone-chrome` container acts as the Grid, and the job fails if the remote tests were skipped.
 
@@ -212,7 +217,6 @@ file-by-file changes, dependencies, compatibility, risks and future work. [CHANG
 - Allure or ExtentReports reporting, and a GitHub Pages copy of the HTML report.
 - API testing with REST Assured and WireMock in a topic of its own.
 - Testcontainers for a database-backed integration test.
-- Mutation testing with PIT to measure test quality beyond coverage.
 
 ## Contributing
 

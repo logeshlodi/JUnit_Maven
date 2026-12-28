@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Topic 25 (December 2026)
+- Topic 25, `lesson25_mutation_testing`: PIT in the `mutation` profile, a weak and a strong test class for the new
+  `DeliveryFee` with the same coverage, `docs/mutation-testing.md`, and a CI job.
+
 ### Topics 23 and 24 (December 2026)
 - Topic 23, `lesson23_web_controls`: 19 browser test classes, one per common web control (text fields,
   drop-downs, check boxes, radios, alerts, modals, frames, windows, shadow DOM, mouse actions, slider,

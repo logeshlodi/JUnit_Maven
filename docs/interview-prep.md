@@ -203,6 +203,9 @@ screenshots that show personal data.
 - *What is the Maven wrapper for?* Everyone and CI use the same Maven version without installing it.
 - *Coverage: is 90% good?* Coverage shows what ran, not what was checked. Combine it with good assertions; mutation
   testing (PIT) measures that.
+- *What is mutation testing?* A tool makes a small change in the code (a mutant) and runs the tests. If a test fails,
+  the mutant is killed; if all pass, it survived and shows a missing check. See [mutation-testing.md](mutation-testing.md).
+- *Why not run it on everything?* Each mutant runs tests again, so it is slow. Use it on important logic, in its own CI job.
 - *How do CI servers show JUnit results?* They read the XML in `target/surefire-reports`.
 
 ---
