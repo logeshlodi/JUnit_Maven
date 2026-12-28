@@ -35,14 +35,17 @@ class ScrollTest {
         By blocks = By.cssSelector(".jscroll-added");
         wait.until(browser -> !browser.findElements(blocks).isEmpty());
 
-        new Actions(driver).scrollByAmount(0, 300).perform();
-        wait.until(browser -> ((Number) javascript.executeScript("return window.scrollY")).longValue() > 0);
-
         int before = driver.findElements(blocks).size();
         wait.until(browser -> {
             javascript.executeScript("window.scrollTo(0, document.body.scrollHeight)");
             return browser.findElements(blocks).size() >= before + 2;
         });
         assertThat(driver.findElements(blocks).size()).isGreaterThanOrEqualTo(before + 2);
+
+        // Back to the top, then the mouse wheel. (Done after loading more, so the page is surely taller
+        // than the window.)
+        javascript.executeScript("window.scrollTo(0, 0)");
+        new Actions(driver).scrollByAmount(0, 300).perform();
+        wait.until(browser -> ((Number) javascript.executeScript("return window.scrollY")).longValue() > 0);
     }
 }
