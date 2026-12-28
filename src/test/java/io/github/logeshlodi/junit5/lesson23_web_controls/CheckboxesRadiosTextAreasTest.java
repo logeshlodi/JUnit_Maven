@@ -72,7 +72,8 @@ class CheckboxesRadiosTextAreasTest {
         assertThat(empty.getDomProperty("value")).isEqualTo("Line one\nLine two");
 
         Keys selectAll = Platform.getCurrent().is(Platform.MAC) ? Keys.COMMAND : Keys.CONTROL;
-        empty.sendKeys(Keys.chord(selectAll, "a"), "final text");
+        empty.sendKeys(Keys.chord(selectAll, "a"));   // a chord, then let go of the keys
+        empty.sendKeys("final text");
         assertThat(empty.getDomProperty("value")).isEqualTo("final text");
     }
 }
