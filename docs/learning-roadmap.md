@@ -52,6 +52,7 @@ the failure message, then answer the topic's questions in [interview-prep.md](in
 | 20 | Parameterized classes | `lesson20_parameterized_classes/CountryTaxClassTest`, `MoneyFieldInjectionTest`, `MoneyConverter` | run a whole class per data row, inject through the constructor or `@Parameter` fields, convert text to your own types |
 | 21 | Conditions and templates | `lesson21_custom_conditions_templates/EnabledOnTestEnvironment`, `TestEnvironmentCondition`, `CardNetworkContexts` | give a team rule its own annotation, and run one test per context with its own name and parameters |
 | 22 | Launcher API | `lesson22_launcher_api/ProgrammaticRunner`, `ResultCollector`, `EngineTestKitTest` | start JUnit from code, listen to every result, and test an extension with the Engine Test Kit |
+| 25 | Mutation testing | `lesson25_mutation_testing`, [mutation-testing.md](mutation-testing.md) | find out whether your tests notice a bug, and write the test that was missing |
 
 ## JUnit 4 to JUnit Jupiter
 
@@ -92,4 +93,3 @@ and deprecates the Vintage engine. Read the [JUnit 6 release notes](https://docs
 2. TestNG, to compare: groups, `dependsOnMethods`, `testng.xml`, data providers.
 3. Cucumber with the JUnit Platform engine for BDD.
 4. Testcontainers and WireMock for integration tests with real or simulated services.
-5. Mutation testing (PIT) to see whether the tests catch real bugs.
