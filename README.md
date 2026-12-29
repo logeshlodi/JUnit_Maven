@@ -37,6 +37,7 @@ Every example is a test that runs, so `./mvnw verify` proves the whole guide sti
 | Selenium | 4.55.0 | browser tests; Selenium Manager finds the drivers |
 | SLF4J | 2.0.20 | logging from tests and extensions |
 | PIT | 1.31.1 | mutation testing (topic 25) |
+| Testcontainers, PostgreSQL JDBC | 2.0.5, 42.7.15 | a real PostgreSQL 17 in Docker for database tests (topic 26) |
 | JaCoCo, Surefire report | 0.8.16, 3.7.0 | coverage and HTML test reports |
 
 ## Architecture
@@ -106,6 +107,7 @@ browser test on the live pages.
 | 23 | Every common web control: text fields, drop-downs (single, multi, custom), check boxes, radios, alerts, modals, frames, windows, shadow DOM, mouse actions, slider, keyboard, scrolling, upload and download, date picker, static and paginated tables, dynamic elements, basic auth, cookies and storage, broken links and images, screenshots, tooltips, geolocation | `lesson23_web_controls` (live practice pages; `-Dpractice.site=local` for the copies) |
 | 24 | More extension points: class callbacks, `TestInstancePostProcessor`, `InvocationInterceptor`, `TestExecutionExceptionHandler`, `@Isolated` | `lesson24_extension_points/ExtensionPointsTest` |
 | 25 | Mutation testing with PIT: would the tests notice a bug? | `lesson25_mutation_testing/StrongDeliveryFeeTest`, [docs/mutation-testing.md](docs/mutation-testing.md) |
+| 26 | Testcontainers: tests with a real PostgreSQL in Docker | `lesson26_testcontainers/PostgresPaymentRepositoryTest`, [docs/testcontainers.md](docs/testcontainers.md) |
 
 Details, the JUnit 4 to Jupiter table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways to do topics 3 and 18, from the earlier laptop examples: [docs/laptop-files.md](docs/laptop-files.md).
@@ -146,6 +148,7 @@ All commands run in the `learn-junit5` folder. On Windows use `mvnw.cmd` instead
 | Browser tests on Firefox, visible | `./mvnw test -Dgroups=ui -Dbrowser=firefox -Dheadless=false` |
 | Everything in parallel | `./mvnw test -Djunit.jupiter.execution.parallel.mode.default=concurrent` |
 | On a Selenium Grid | `docker compose up -d` then `SELENIUM_REMOTE_URL=http://localhost:4444 ./mvnw test -Dgroups=remote` |
+| Database tests on a real PostgreSQL (needs Docker) | `./mvnw test -Dgroups=docker` |
 
 ## Reports
 

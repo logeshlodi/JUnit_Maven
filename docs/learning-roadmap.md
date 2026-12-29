@@ -53,6 +53,7 @@ the failure message, then answer the topic's questions in [interview-prep.md](in
 | 21 | Conditions and templates | `lesson21_custom_conditions_templates/EnabledOnTestEnvironment`, `TestEnvironmentCondition`, `CardNetworkContexts` | give a team rule its own annotation, and run one test per context with its own name and parameters |
 | 22 | Launcher API | `lesson22_launcher_api/ProgrammaticRunner`, `ResultCollector`, `EngineTestKitTest` | start JUnit from code, listen to every result, and test an extension with the Engine Test Kit |
 | 25 | Mutation testing | `lesson25_mutation_testing`, [mutation-testing.md](mutation-testing.md) | find out whether your tests notice a bug, and write the test that was missing |
+| 26 | Testcontainers | `lesson26_testcontainers/PostgresPaymentRepositoryTest`, `SharedPostgres`, [testcontainers.md](testcontainers.md) | test database code against a real PostgreSQL in Docker, keep tests independent, and skip cleanly without Docker |
 
 ## JUnit 4 to JUnit Jupiter
 

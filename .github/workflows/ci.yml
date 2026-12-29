@@ -41,6 +41,16 @@ jobs:
         # -Dpractice.site=local: this gate must not fail because a public site is slow or down.
         # The live-sites job below runs the same browser tests on the live pages.
         run: ./mvnw -B -ntp verify -Dpractice.site=local
+      - name: Fail if the Testcontainers tests (topic 26) were skipped on Linux
+        # GitHub's Linux runners have Docker, so the PostgreSQL tests must really run there. On the
+        # Windows runner (no Linux containers) they are skipped on purpose.
+        if: runner.os == 'Linux'
+        run: |
+          reports=$(ls target/surefire-reports/TEST-*lesson26_testcontainers*.xml)
+          echo "$reports"
+          if grep -q '<skipped' $reports; then
+            echo "A Testcontainers test was skipped although Docker is available" && exit 1
+          fi
       - name: HTML test report
         if: always()
         run: ./mvnw -B -ntp -q surefire-report:report-only

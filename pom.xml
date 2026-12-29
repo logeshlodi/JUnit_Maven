@@ -30,6 +30,9 @@
         <selenium.version>4.55.0</selenium.version>
         <slf4j.version>2.0.20</slf4j.version>
         <mockito.version>5.25.0</mockito.version>
+        <!-- Topic 26: a real PostgreSQL in Docker for database tests -->
+        <testcontainers.version>2.0.5</testcontainers.version>
+        <postgresql.version>42.7.15</postgresql.version>
 
         <!-- Plugins -->
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
@@ -54,6 +57,14 @@
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
                 <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- The Testcontainers BOM keeps its modules (core, JUnit Jupiter, PostgreSQL) on one version. -->
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-bom</artifactId>
+                <version>${testcontainers.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -129,6 +140,25 @@
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Topic 26: Testcontainers starts a throwaway PostgreSQL container for each test class.
+             The tests are skipped, not failed, on a machine without Docker. -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-postgresql</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
             <scope>test</scope>
         </dependency>
 
