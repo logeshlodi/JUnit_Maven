@@ -33,6 +33,11 @@
         <!-- Topic 26: a real PostgreSQL in Docker for database tests -->
         <testcontainers.version>2.0.5</testcontainers.version>
         <postgresql.version>42.7.15</postgresql.version>
+        <!-- Topic 27: Kafka in Docker; Awaitility waits for asynchronous results without sleeps -->
+        <kafka.version>4.1.1</kafka.version>
+        <awaitility.version>4.4.1</awaitility.version>
+        <!-- Topic 28: property-based tests (a second JUnit Platform engine) -->
+        <jqwik.version>1.10.2</jqwik.version>
 
         <!-- Plugins -->
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
@@ -159,6 +164,34 @@
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>${postgresql.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Topic 27: event-driven tests against a real Kafka broker started by Testcontainers. -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-kafka</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+            <version>${kafka.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.awaitility</groupId>
+            <artifactId>awaitility</artifactId>
+            <version>${awaitility.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Topic 28: jqwik generates hundreds of inputs per property and shrinks a failure to the
+             smallest example. It is its own JUnit Platform engine, so it runs next to Jupiter. -->
+        <dependency>
+            <groupId>net.jqwik</groupId>
+            <artifactId>jqwik</artifactId>
+            <version>${jqwik.version}</version>
             <scope>test</scope>
         </dependency>
 

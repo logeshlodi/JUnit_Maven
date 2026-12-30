@@ -38,6 +38,8 @@ Every example is a test that runs, so `./mvnw verify` proves the whole guide sti
 | SLF4J | 2.0.20 | logging from tests and extensions |
 | PIT | 1.31.1 | mutation testing (topic 25) |
 | Testcontainers, PostgreSQL JDBC | 2.0.5, 42.7.15 | a real PostgreSQL 17 in Docker for database tests (topic 26) |
+| Kafka clients, Awaitility | 4.1.1, 4.4.1 | a real Kafka broker in Docker for event tests, and waiting without sleeps (topic 27) |
+| jqwik | 1.10.2 | property-based tests, a second JUnit Platform engine (topic 28) |
 | JaCoCo, Surefire report | 0.8.16, 3.7.0 | coverage and HTML test reports |
 
 ## Architecture
@@ -108,6 +110,8 @@ browser test on the live pages.
 | 24 | More extension points: class callbacks, `TestInstancePostProcessor`, `InvocationInterceptor`, `TestExecutionExceptionHandler`, `@Isolated` | `lesson24_extension_points/ExtensionPointsTest` |
 | 25 | Mutation testing with PIT: would the tests notice a bug? | `lesson25_mutation_testing/StrongDeliveryFeeTest`, [docs/mutation-testing.md](docs/mutation-testing.md) |
 | 26 | Testcontainers: tests with a real PostgreSQL in Docker | `lesson26_testcontainers/PostgresPaymentRepositoryTest`, [docs/testcontainers.md](docs/testcontainers.md) |
+| 27 | Event-driven testing with Kafka: ordering per key, duplicates, dead-letter topic, restarts | `lesson27_kafka_events/KafkaEventsTest`, [docs/kafka-event-testing.md](docs/kafka-event-testing.md) |
+| 28 | Property-based testing with jqwik: rules for every input, shrinking | `lesson28_property_based/PaymentPropertiesTest`, [docs/property-based-testing.md](docs/property-based-testing.md) |
 
 Details, the JUnit 4 to Jupiter table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways to do topics 3 and 18, from the earlier laptop examples: [docs/laptop-files.md](docs/laptop-files.md).

@@ -16,3 +16,4 @@ Thumbs.db
 
 # Run output
 *.log
+.jqwik-database
