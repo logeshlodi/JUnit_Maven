@@ -207,6 +207,8 @@ Dependabot proposes Maven and GitHub Actions updates weekly, grouped (JUnit, Sel
 
 [docs/interview-prep.md](docs/interview-prep.md) has beginner, intermediate and advanced questions,
 enterprise scenarios, common mistakes and trade-offs for every topic, each linked to the code that answers it.
+Its first section, [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview),
+is a two-minute answer, the design choices, one problem solved and the follow-up questions to expect.
 [docs/enterprise-notes.md](docs/enterprise-notes.md) explains why enterprises use each approach and when not to.
 
 ## Modernization

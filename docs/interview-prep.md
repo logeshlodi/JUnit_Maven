@@ -10,6 +10,65 @@ Official references: [JUnit User Guide](https://docs.junit.org/current/user-guid
 
 ---
 
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my JUnit learning repository. It started in 2021 as a Maven quickstart with one JUnit 4 test, and I
+modernized it in December 2026. It now runs on Java 25, JUnit 6.1.3 (Jupiter, through the `junit-bom`),
+AssertJ 3.27.7, Mockito 5.25.0 and Selenium 4.55.0, built with the Maven wrapper. It is laid out as 25
+numbered topics, one test package per topic, from `lesson01_basics` to `lesson25_mutation_testing`, with the
+classes under test in `src/main/java/.../domain`. Every example is a test, so `./mvnw verify` proves the whole
+guide still works. In CI, GitHub Actions runs `verify` on Ubuntu and Windows, the browser tests again on
+Firefox and Edge, the remote tests on a Selenium Grid container, PIT mutation testing, and a separate job on
+the live practice sites. It shows that I write tests that are independent, readable and honest."
+
+**Design choices and why**
+
+- **`BrowserExtension` instead of a base class.** It resolves a `WebDriver` parameter, takes a screenshot in
+  `afterTestExecution` and quits the browser in `afterEach`. Tests stay plain classes; the cost is
+  learning the extension model first.
+- **One browser per test.** Isolation makes parallel runs safe. The trade-off is a slower suite than a shared
+  browser.
+- **Local copies of the practice pages** in `src/test/resources/site`, chosen with `-Dpractice.site=local`.
+  CI's fast jobs cannot fail because a public site is down; the `browser tests on live sites` job still checks
+  the real pages, and it does not block pushes to main.
+- **Settings in `junit-platform.properties`.** Parallel is enabled but `same_thread` by default, and a 2-minute
+  default timeout stops a hung test. Parallel is opt in, so one shared resource cannot break the whole run.
+- **PIT with `mutationThreshold` 100 on `DeliveryFee`** (topic 25). `WeakDeliveryFeeTest` and
+  `StrongDeliveryFeeTest` have the same coverage, but only the strong one kills every mutant. It shows that
+  coverage alone is not quality.
+
+**One problem I solved**
+
+- **Situation:** the old repo had one JUnit 4 test that ran Chrome 84 on CrossBrowserTesting, a retired cloud
+  service. It failed with a `NullPointerException` on any machine without its two environment variables.
+- **Task:** make every test run anywhere, and still keep a remote example.
+- **Action:** I wrote `lesson18_remote_grid/RemoteBrowserTest`, which reads `SELENIUM_REMOTE_URL` and skips
+  with `assumeTrue` and a clear reason when no Grid is set. The CI `remote` job starts `selenium/standalone-chrome`
+  and fails if those tests were skipped.
+- **Result:** the modernization report records 146 tests in CI on Ubuntu and Windows (139 pass, 7 skipped on
+  purpose), and 2 of 2 remote tests pass against the Grid container.
+
+**Follow-up questions to expect**
+
+- *Why skip instead of fail when the Grid is missing?* A missing environment is not a product bug. The skip
+  carries a reason, and the `remote` job fails if a skip happens where a Grid exists. [`RemoteBrowserTest`]
+- *How do you run only the smoke tests?* `./mvnw test -Psmoke` or `-Dgroups=smoke`; tag expressions such as
+  `"regression & !slow"` work too. [`lesson06_tags`, `pom.xml`]
+- *How do you choose the browser?* `-Dbrowser=` or the `BROWSER` environment variable; a system property beats
+  the variable. [`lesson17_selenium/support/Browser`]
+- *Why does the browser start with the password manager off?* After a login with the public demo password,
+  Chrome and Edge opened a "Change your password" dialog that could take the next click. [`Browser`, CHANGELOG]
+
+**If they ask what you would improve**
+
+- Pin the Docker image versions in `docker-compose.yml` and `ci.yml` (the report's high item).
+- Add Allure or ExtentReports reporting, with the HTML report on GitHub Pages.
+- Add an API topic with REST Assured and WireMock, and a Testcontainers example.
+
+---
+
 ## 1. Basics and assertions (topics 1, 2)
 
 **Beginner**

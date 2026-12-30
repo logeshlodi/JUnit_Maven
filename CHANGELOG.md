@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Interview notes (December 29, 2026)
+- `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute answer,
+  design choices, one problem solved, follow-up questions, what I would improve); the README links it.
+
 ### Topic 25 (December 2026)
 - Topic 25, `lesson25_mutation_testing`: PIT in the `mutation` profile, a weak and a strong test class for the new
   `DeliveryFee` with the same coverage, `docs/mutation-testing.md`, and a CI job.
