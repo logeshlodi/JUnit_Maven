@@ -34,7 +34,7 @@
         <testcontainers.version>2.0.5</testcontainers.version>
         <postgresql.version>42.7.15</postgresql.version>
         <!-- Topic 27: Kafka in Docker; Awaitility waits for asynchronous results without sleeps -->
-        <kafka.version>4.1.1</kafka.version>
+        <kafka.version>4.2.2</kafka.version>
         <awaitility.version>4.4.1</awaitility.version>
         <!-- Topic 28: property-based tests (a second JUnit Platform engine) -->
         <jqwik.version>1.10.2</jqwik.version>
