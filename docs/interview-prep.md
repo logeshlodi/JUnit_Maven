@@ -69,6 +69,28 @@ the live practice sites. It shows that I write tests that are independent, reada
 
 ---
 
+## 0. The worked example: a cricket match
+
+**Beginner**
+- *Walk me through one test you wrote.* "Chennai Chargers are 182 for 3 after 32 overs, chasing 251. In a
+  `@Nested` group for the chase, `@BeforeEach` sets up that scoreboard. The test bowls a FOUR and checks the
+  score, the overs, the batter's runs and who is on strike, all inside one `assertAll`, so every wrong value
+  is reported." [`lesson00_cricket_worked_example/InningsTest`]
+- *How do you test one rule with many rows of data?* A `@ParameterizedTest` with `@CsvFileSource` reads
+  `data/cricket-batters.csv` and checks every batter's strike rate; each row is its own line in the report.
+  [`StrikeRateTest`]
+
+**Intermediate**
+- *What would you test at the edges?* 0 runs off 0 balls (no division by zero), negative runs (refused, with
+  the message checked by `assertThrows`), an over count such as `32.6` that no scoreboard shows, strike
+  rotation on an odd number of runs and at the end of an over, and no balls once ten wickets have fallen.
+  [`StrikeRateTest`, `NetRunRateTest`, `InningsTest`]
+- *When would you use a `@TestFactory` instead of a parameterized test?* When each case depends on the one
+  before, or is built while the run goes on: `OverByOverTest` makes one test per ball of an over, sharing one
+  innings, and names each after the ball. [`OverByOverTest`]
+
+---
+
 ## 1. Basics and assertions (topics 1, 2)
 
 **Beginner**

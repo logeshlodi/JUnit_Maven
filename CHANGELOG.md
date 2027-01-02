@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Beginner kit (January 2027)
+- The same layout as in the other learning repositories:
+  - `docs/learning/`: [start here](docs/learning/start-here.md), a [learning order](docs/learning/README.md)
+    with Read, Run, Try and Check for each step, chapters 0 to 6 in plain English with a cricket comparison for
+    every idea, a [chapter template](docs/learning/chapter-template.md) and a [glossary](docs/learning/glossary.md);
+  - a worked example on a one-day match, Chennai Chargers v Mumbai Mavericks: `lesson00_cricket_worked_example`
+    (`StrikeRate`, `Overs`, `NetRunRate`, `Innings` and 40 tests tagged `cricket`, using assertions,
+    `assertThrows`, `assertAll`, a CSV file, `@CsvSource`, `@Nested` and a `@TestFactory`) and the test data
+    `data/cricket-batters.csv`. Teams and players are made up;
+  - [cheat sheet](docs/cheat-sheet.md), [architecture](docs/architecture.md) with three Mermaid diagrams, an
+    [enhancement plan](docs/enhancement-plan.md), and a worked-example section in the interview prep.
+- CI: new `docs.yml` (links and anchors, Markdown rules, Mermaid diagrams, actionlint) and `security.yml` (CodeQL for
+  Java and the workflows, gitleaks on each change's commits, dependency review), and a test summary on the run's page
+  for the verify, cross-browser and Grid jobs.
+
 ### Interview notes (December 29, 2026)
 - `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute answer,
   design choices, one problem solved, follow-up questions, what I would improve); the README links it.

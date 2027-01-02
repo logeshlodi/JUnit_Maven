@@ -5,6 +5,10 @@ Work through the topics in order. Each one is a package under
 For each topic: read the test, run it (`./mvnw test -Dtest=ClassName`), break it on purpose to see
 the failure message, then answer the topic's questions in [interview-prep.md](interview-prep.md).
 
+Brand new to testing? Do the [beginner kit](learning/start-here.md) first: [chapter 0](learning/00-start-from-zero.md)
+and the [cricket match worked example](learning/worked-example-cricket.md) (`lesson00_cricket_worked_example`).
+Each stage below has a plain-English chapter in [docs/learning](learning/README.md).
+
 ## Stage 1: foundations (day 1)
 
 | # | Topic | Classes | You can now... |
