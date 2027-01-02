@@ -41,6 +41,9 @@ jobs:
         # -Dpractice.site=local: this gate must not fail because a public site is slow or down.
         # The live-sites job below runs the same browser tests on the live pages.
         run: ./mvnw -B -ntp verify -Dpractice.site=local
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Tests on ${{ matrix.os }}" target/surefire-reports
       - name: Fail if the Testcontainers tests (topics 26 and 27) were skipped on Linux
         # GitHub's Linux runners have Docker, so the PostgreSQL and Kafka tests must really run there.
         # On the Windows runner (no Linux containers) they are skipped on purpose.
@@ -113,6 +116,9 @@ jobs:
           cache: maven
       - name: Run the ui tests
         run: ./mvnw -B -ntp test -Dgroups=ui -Dbrowser=${{ matrix.browser }} -Djacoco.skip=true -Dpractice.site=local
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Tests on ${{ matrix.browser }}" target/surefire-reports
       - name: Upload reports and screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -154,6 +160,9 @@ jobs:
         run: >-
           ./mvnw -B -ntp test -Dtest='RemoteBrowser*' -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
           -Dpractice.site=local
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Remote tests on the Grid" target/surefire-reports
       - name: Fail if the remote tests were skipped
         run: |
           if grep -q '<skipped' target/surefire-reports/TEST-*Remote*.xml; then
