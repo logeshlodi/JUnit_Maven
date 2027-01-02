@@ -12,6 +12,22 @@ Selenium page objects and a Selenium Grid, how to move a JUnit 4 suite to Jupite
 classes, your own conditions and test templates, and running tests from code with the Launcher API.
 Every example is a test that runs, so `./mvnw verify` proves the whole guide still works.
 
+## New here? Start with the beginner kit
+
+Never tested software, or never written Java? Go to **[Start here](docs/learning/start-here.md)**. It
+picks a path for you (school student, fresher, manual tester, automation engineer) and tells you what
+to skip for now.
+
+| You want | Read |
+| --- | --- |
+| The order to learn in, step by step | [Learning order](docs/learning/README.md): Read, Run, Try and Check for each step |
+| Your first real tests, explained slowly | [Worked example: a cricket match](docs/learning/worked-example-cricket.md) |
+| Plain-English chapters with cricket comparisons | [Chapter 0: start from zero](docs/learning/00-start-from-zero.md) to [Chapter 6](docs/learning/06-stronger-tests-real-services.md) |
+| Commands and code on one page | [Cheat sheet](docs/cheat-sheet.md) |
+| Any word you do not know | [Glossary](docs/learning/glossary.md) |
+| How the parts fit together | [Architecture](docs/architecture.md): three diagrams |
+| What to improve next | [Enhancement plan](docs/enhancement-plan.md) |
+
 ## Learning objectives
 
 - Write clear, independent tests with the Jupiter API and AssertJ.
@@ -55,6 +71,7 @@ learn-junit5/
     │   └── domain/              Calculator, PasswordPolicy, Item, ShoppingCart, TaxRateProvider, DeliveryFee
     └── test
         ├── java/io/github/logeshlodi/junit5
+        │   ├── lesson00_cricket_worked_example/     the beginner worked example: a one-day match
         │   ├── lesson01_basics … lesson16_mocking   one package per topic
         │   ├── lesson17_selenium/                   tests, pages/ (page objects), support/ (extension, browsers, site)
         │   ├── lesson18_remote_grid/                RemoteWebDriver on a Grid
@@ -69,6 +86,7 @@ learn-junit5/
             ├── junit-platform.properties    parallel, timeout and temp dir settings
             ├── simplelogger.properties      log format
             ├── data/passwords.csv           test data for @CsvFileSource
+            ├── data/cricket-batters.csv     the worked example's batting card
             └── site/                        practice pages for the browser tests
 ```
 
@@ -84,6 +102,7 @@ browser test on the live pages.
 
 | # | Topic | Start with |
 | --- | --- | --- |
+| 0 | Worked example: a cricket match (strike rate, overs, net run rate, an innings ball by ball), [guide](docs/learning/worked-example-cricket.md) | `lesson00_cricket_worked_example/StrikeRateTest` (`./mvnw test -Dgroups=cricket`) |
 | 1 | Basics: Arrange-Act-Assert, naming, running one test | `lesson01_basics/CalculatorTest` |
 | 2 | Assertions: Jupiter, AssertJ, soft assertions | `lesson02_assertions` |
 | 3 | Lifecycle and test instances | `lesson03_lifecycle/LifecycleTest`, `LoginLifecycleTest` (second approach) |
